@@ -1,0 +1,10 @@
+{
+  "name": "SanthalNija - Digital Sandalwood Traceability \u0026 Purity Platform",
+  "description": "Enterprise-grade digital sandalwood supply-chain traceability, chemical purity auditing, and counterfeit detection platform for KSDL, Karnataka Forest Department, and Mysuru artisans.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

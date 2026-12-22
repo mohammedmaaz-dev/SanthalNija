@@ -1,0 +1,3520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SanthalNija - Digital Sandalwood Traceability & Purity Platform</title>
+  <meta name="description" content="Enterprise-grade digital sandalwood supply-chain traceability, chemical purity auditing, and counterfeit detection platform for KSDL, Karnataka Forest Department, and Mysuru artisans." />
+  <meta property="og:title" content="SanthalNija - Digital Sandalwood Traceability & Purity Platform" />
+  <meta property="og:description" content="Enterprise-grade digital sandalwood supply-chain traceability, chemical purity auditing, and counterfeit detection platform for KSDL, Karnataka Forest Department, and Mysuru artisans." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Tailwind CSS via CDN with customized theme -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            sandalwood: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              200: '#fde68a',
+              300: '#fcd34d',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+              800: '#92400e',
+              900: '#78350F',
+              950: '#451A03',
+            },
+            forest: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              200: '#bbf7d0',
+              300: '#86efac',
+              400: '#4ade80',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532D',
+              950: '#052e16',
+            },
+            gold: {
+              400: '#facc15',
+              500: '#eab308',
+              600: '#d97706',
+              700: '#b45309',
+            },
+            cream: '#FAFAF9',
+            'card-tint': '#FEF3C7'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- HTML5 QR Code Library -->
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+  <style>
+    /* Custom Scrollbar and Laser scan animation */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f5f5f4; }
+    ::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #a8a29e; }
+
+    @keyframes laserScan {
+      0% { top: 4%; opacity: 0.9; }
+      50% { top: 92%; opacity: 1; }
+      100% { top: 4%; opacity: 0.9; }
+    }
+    .laser-line {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #ef4444, #fbbf24, #ef4444, transparent);
+      box-shadow: 0 0 12px #ef4444;
+      animation: laserScan 2.4s ease-in-out infinite;
+    }
+    .wave-bar {
+      transition: height 0.15s ease;
+    }
+  </style>
+</head>
+<body class="bg-stone-100 text-stone-900 font-sans min-h-screen pb-20 md:pb-8 antialiased selection:bg-amber-200 selection:text-amber-900">
+
+  <!-- ===============================================================
+       GLOBAL HEADER & REAL-TIME DASHBOARD BAR
+  =============================================================== -->
+  <header class="bg-gradient-to-r from-sandalwood-950 via-sandalwood-900 to-forest-950 text-white shadow-xl border-b border-amber-900/60 sticky top-0 z-40">
+    <!-- Top Brand & Institutional Affiliation Bar -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        
+        <!-- Logo & Partner Badges -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('tab-trees')">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-amber-700 flex items-center justify-center shadow-lg border border-amber-300/40 text-sandalwood-950 text-xl font-black">
+              <i class="fa-solid fa-tree text-2xl text-amber-950"></i>
+            </div>
+            <div>
+              <div class="flex items-center space-x-2">
+                <span class="text-2xl font-black tracking-tight bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-100 bg-clip-text text-transparent">SanthalNija</span>
+                <span class="text-xs bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded font-mono font-medium tracking-wider">ಸಂತಾಲ್ ನಿಜ</span>
+                <span class="text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-1.5 py-0.5 rounded font-mono">v3.2 PROD</span>
+              </div>
+              <p class="text-xs text-amber-200/80 font-medium tracking-wide flex items-center gap-1.5 mt-0.5">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Karnataka Soaps & Detergents Ltd (KSDL) • Karnataka Forest Dept (KSHDC) Node
+              </p>
+            </div>
+          </div>
+
+          <!-- Mobile Defense Guide Trigger -->
+          <div class="flex items-center space-x-2 md:hidden">
+            <button onclick="openDefenseModal()" class="p-2 text-amber-300 hover:text-white bg-amber-900/50 rounded-lg border border-amber-700/50 text-sm">
+              <i class="fa-solid fa-shield-halved"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Global Search & System Clock & Actions -->
+        <div class="flex items-center space-x-3 w-full md:w-auto">
+          <!-- Global Search Box -->
+          <div class="relative flex-1 md:w-80">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-stone-400">
+              <i class="fa-solid fa-magnifying-glass text-xs"></i>
+            </div>
+            <input 
+              type="text" 
+              id="globalSearchInput" 
+              placeholder="Search Tree, Log, Consignment, Batch ID..." 
+              onkeydown="if(event.key==='Enter') executeGlobalSearch()"
+              class="w-full bg-black/40 text-stone-100 placeholder-stone-400 text-xs pl-8 pr-16 py-2 rounded-lg border border-amber-700/40 focus:border-amber-400 focus:outline-none focus:ring-1 focus:ring-amber-400 font-mono tracking-tight"
+            />
+            <button onclick="executeGlobalSearch()" class="absolute inset-y-1 right-1 px-2 text-[10px] bg-amber-600 hover:bg-amber-500 text-white rounded font-medium flex items-center gap-1">
+              Find <i class="fa-solid fa-arrow-turn-down text-[8px]"></i>
+            </button>
+          </div>
+
+          <!-- Dynamic Real-Time Clock (IST) -->
+          <div class="hidden lg:flex items-center bg-black/40 border border-amber-800/40 px-3 py-1.5 rounded-lg text-xs font-mono text-amber-200 shadow-inner">
+            <i class="fa-regular fa-clock text-amber-400 mr-2 text-xs"></i>
+            <span id="liveClockIST" class="font-bold tracking-tight">Loading IST...</span>
+          </div>
+
+          <!-- Defense Guide Button -->
+          <button onclick="openDefenseModal()" class="hidden md:flex items-center space-x-1.5 bg-amber-900/60 hover:bg-amber-800 text-amber-200 border border-amber-600/40 px-3 py-1.5 rounded-lg text-xs font-medium shadow-sm transition">
+            <i class="fa-solid fa-shield-halved text-amber-400"></i>
+            <span>Defense Guide</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Real-Time Metrics Ticker Bar -->
+      <div class="mt-3 pt-2.5 border-t border-amber-900/40 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+        <div class="bg-black/25 rounded-md px-3 py-1.5 border border-amber-800/30 flex items-center justify-between">
+          <span class="text-stone-300 text-[11px] font-medium flex items-center gap-1.5">
+            <i class="fa-solid fa-tree text-emerald-400"></i> Registered Trees
+          </span>
+          <span id="statTotalTrees" class="font-mono font-bold text-amber-300 text-sm">--</span>
+        </div>
+        <div class="bg-black/25 rounded-md px-3 py-1.5 border border-amber-800/30 flex items-center justify-between">
+          <span class="text-stone-300 text-[11px] font-medium flex items-center gap-1.5">
+            <i class="fa-solid fa-flask text-amber-400"></i> Pure Santalol Oil
+          </span>
+          <span id="statPureOil" class="font-mono font-bold text-emerald-300 text-sm">-- L</span>
+        </div>
+        <div class="bg-black/25 rounded-md px-3 py-1.5 border border-amber-800/30 flex items-center justify-between">
+          <span class="text-stone-300 text-[11px] font-medium flex items-center gap-1.5">
+            <i class="fa-solid fa-truck-fast text-sky-400"></i> Active Transits
+          </span>
+          <span id="statActiveConsignments" class="font-mono font-bold text-sky-300 text-sm">--</span>
+        </div>
+        <div class="bg-black/25 rounded-md px-3 py-1.5 border border-amber-800/30 flex items-center justify-between">
+          <span class="text-stone-300 text-[11px] font-medium flex items-center gap-1.5">
+            <i class="fa-solid fa-triangle-exclamation text-rose-400"></i> Anomaly Alerts
+          </span>
+          <span id="statAnomalies" class="font-mono font-bold text-rose-400 text-sm">--</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop Navigation Tabs (Persistent Header) -->
+    <nav class="hidden md:block bg-stone-900/90 backdrop-blur border-t border-amber-950 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto flex space-x-1 overflow-x-auto py-1.5 text-xs font-medium">
+        <button onclick="switchTab('tab-trees')" id="nav-tab-trees" class="tab-btn px-3.5 py-2 rounded-lg flex items-center space-x-2 text-amber-200 bg-amber-900/50 border border-amber-600/40">
+          <i class="fa-solid fa-seedling text-emerald-400"></i>
+          <span>1. Tree Ingestion (Forestry)</span>
+        </button>
+        <button onclick="switchTab('tab-logs')" id="nav-tab-logs" class="tab-btn px-3.5 py-2 rounded-lg flex items-center space-x-2 text-stone-300 hover:text-white hover:bg-stone-800/60 transition">
+          <i class="fa-solid fa-cubes-stacked text-amber-500"></i>
+          <span>2. Log Partitioning (Depot)</span>
+        </button>
+        <button onclick="switchTab('tab-transit')" id="nav-tab-transit" class="tab-btn px-3.5 py-2 rounded-lg flex items-center space-x-2 text-stone-300 hover:text-white hover:bg-stone-800/60 transition">
+          <i class="fa-solid fa-truck-shield text-sky-400"></i>
+          <span>3. India Post Transit (Form IV)</span>
+        </button>
+        <button onclick="switchTab('tab-factory')" id="nav-tab-factory" class="tab-btn px-3.5 py-2 rounded-lg flex items-center space-x-2 text-stone-300 hover:text-white hover:bg-stone-800/60 transition">
+          <i class="fa-solid fa-vial-circle-check text-indigo-400"></i>
+          <span>4. KSDL Purity & Mass Balance</span>
+        </button>
+        <button onclick="switchTab('tab-artisans')" id="nav-tab-artisans" class="tab-btn px-3.5 py-2 rounded-lg flex items-center space-x-2 text-stone-300 hover:text-white hover:bg-stone-800/60 transition">
+          <i class="fa-solid fa-hands-holding-circle text-amber-400"></i>
+          <span>5. Mysuru Artisans & Voice</span>
+        </button>
+        <button onclick="switchTab('tab-scanner')" id="nav-tab-scanner" class="tab-btn px-3.5 py-2 rounded-lg flex items-center space-x-2 text-stone-300 hover:text-white hover:bg-stone-800/60 transition">
+          <i class="fa-solid fa-qrcode text-rose-400"></i>
+          <span>6. Live Camera QR Inspector</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===============================================================
+       MAIN APPLICATION CONTAINER WITH REACTIVE TABS
+  =============================================================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- =============================================================
+         TAB 1: TREE PLANTERS / FORESTRY INGESTION (IWST PROTOCOL)
+    ============================================================= -->
+    <section id="tab-trees" class="tab-content block space-y-6">
+      
+      <!-- Section Header Banner -->
+      <div class="bg-gradient-to-r from-forest-900 to-sandalwood-900 rounded-2xl p-5 text-white shadow-md border border-forest-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] uppercase font-mono px-2 py-0.5 rounded tracking-wider">Module 01 • IWST & KFD Forestry Protocol</span>
+            <span class="bg-amber-500/20 text-amber-300 text-[10px] px-2 py-0.5 rounded font-mono">Karnataka Tree Authority Act Compliant</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold mt-1 tracking-tight">Sandalwood Tree Geo-Registration & Immutable Stamp</h1>
+          <p class="text-xs sm:text-sm text-stone-300 mt-1 max-w-3xl">
+            Register living Santalum album trees with encrypted GPS telemetry, depot custody credentials, and instant cryptographic SHA-256 block locking.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="autoSeedDemoTree()" class="text-xs bg-amber-600/80 hover:bg-amber-600 text-white font-medium px-3 py-2 rounded-lg border border-amber-400/40 shadow-sm transition flex items-center gap-1.5">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Auto-Fill Sample Tree
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid: Tree Registration Form + Live Registered Trees -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Registration Form Card (5 Cols) -->
+        <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-stone-200/80 p-5">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-stone-100">
+            <h2 class="text-sm font-bold text-stone-900 flex items-center gap-2">
+              <i class="fa-solid fa-file-signature text-forest-700"></i> New Tree Forestry Registration
+            </h2>
+            <span class="text-[10px] text-forest-700 bg-forest-50 px-2 py-0.5 rounded font-mono font-semibold">IWST-ICFRE PROTOCOL</span>
+          </div>
+
+          <form id="treeForm" onsubmit="handleTreeSubmit(event)" class="space-y-3.5 text-xs">
+            <div>
+              <label class="block font-semibold text-stone-700 mb-1">Tree Serial Number (Universal Unique Tag)</label>
+              <div class="flex gap-2">
+                <input 
+                  type="text" 
+                  id="treeSerial" 
+                  required 
+                  placeholder="e.g. SN-MYS-TREE-2026-004" 
+                  class="flex-1 bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 font-mono text-xs focus:ring-2 focus:ring-forest-700 focus:outline-none"
+                />
+                <button type="button" onclick="generateRandomTreeSerial()" class="bg-stone-200 hover:bg-stone-300 text-stone-800 px-2.5 py-2 rounded-lg font-mono text-[11px] font-medium" title="Generate Next Tag">
+                  <i class="fa-solid fa-arrows-rotate mr-1"></i>Gen
+                </button>
+              </div>
+            </div>
+
+            <!-- GPS Coordinates with Live Trigger -->
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="font-semibold text-stone-700">GPS Geo-Coordinates (WGS84 Lat / Lon)</label>
+                <button type="button" onclick="getCurrentGpsCoordinates()" class="text-forest-700 hover:text-forest-900 text-[11px] font-semibold flex items-center gap-1">
+                  <i class="fa-solid fa-location-crosshairs text-emerald-600"></i> <span>Get Current GPS</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <input 
+                  type="text" 
+                  id="treeLat" 
+                  required 
+                  placeholder="Latitude (e.g. 12.3051)" 
+                  class="bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 font-mono text-xs focus:ring-2 focus:ring-forest-700 focus:outline-none"
+                />
+                <input 
+                  type="text" 
+                  id="treeLon" 
+                  required 
+                  placeholder="Longitude (e.g. 76.6554)" 
+                  class="bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 font-mono text-xs focus:ring-2 focus:ring-forest-700 focus:outline-none"
+                />
+              </div>
+              <p id="gpsStatusMessage" class="text-[10px] text-stone-500 mt-1 italic">Click 'Get Current GPS' or use manual precision coordinates.</p>
+            </div>
+
+            <!-- Plantation Depot Selector -->
+            <div>
+              <label class="block font-semibold text-stone-700 mb-1">Plantation / Depot Custody Name</label>
+              <select id="treeDepot" required class="w-full bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-forest-700 focus:outline-none">
+                <option value="Aranya Bhavan Depot, Mysuru">Aranya Bhavan Sandalwood Depot, Mysuru</option>
+                <option value="Cauvery Wildlife Sanctuary Range, Kollegal">Cauvery Wildlife Sanctuary Range, Kollegal</option>
+                <option value="Shimoga Central Sandalwood Division">Shimoga Central Sandalwood Division</option>
+                <option value="Sirsi Western Ghats Reserve, Uttara Kannada">Sirsi Western Ghats Reserve, Uttara Kannada</option>
+                <option value="Dharwad Agro-Forestry Experimental Block">Dharwad Agro-Forestry Experimental Block</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block font-semibold text-stone-700 mb-1">Planter / Guard Badge ID</label>
+                <input 
+                  type="text" 
+                  id="treePlanterId" 
+                  required 
+                  value="KFD-OFFICER-MY-4421" 
+                  class="w-full bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 font-mono text-xs focus:ring-2 focus:ring-forest-700 focus:outline-none"
+                />
+              </div>
+              <div>
+                <label class="block font-semibold text-stone-700 mb-1">Botanical Species</label>
+                <input 
+                  type="text" 
+                  id="treeSpecies" 
+                  value="Santalum album Linn." 
+                  readonly 
+                  class="w-full bg-stone-100 border border-stone-300 rounded-lg px-3 py-2 font-mono text-xs text-stone-700 font-semibold cursor-not-allowed"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block font-semibold text-stone-700 mb-1">Girth at Breast (cm)</label>
+                <input 
+                  type="number" 
+                  id="treeGirth" 
+                  value="68" 
+                  min="20" 
+                  max="250" 
+                  class="w-full bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-forest-700 focus:outline-none"
+                />
+              </div>
+              <div>
+                <label class="block font-semibold text-stone-700 mb-1">Estimated Tree Age (Yrs)</label>
+                <input 
+                  type="number" 
+                  id="treeAge" 
+                  value="24" 
+                  min="5" 
+                  max="120" 
+                  class="w-full bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-forest-700 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block font-semibold text-stone-700 mb-1">Registration Date</label>
+                <input 
+                  type="date" 
+                  id="treePlantDate" 
+                  required 
+                  class="w-full bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-forest-700 focus:outline-none"
+                />
+              </div>
+              <div>
+                <label class="block font-semibold text-stone-700 mb-1">Heartwood Sonar Core</label>
+                <select id="treeCoreHealth" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-forest-700 focus:outline-none">
+                  <option value="Prime Dense Core (>80%)">Prime Dense Core (>80%)</option>
+                  <option value="Mature Healthy Core (70-80%)">Mature Healthy Core (70-80%)</option>
+                  <option value="Moderate Core (60-70%)">Moderate Core (60-70%)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Visual Drag/Preview Photo -->
+            <div>
+              <label class="block font-semibold text-stone-700 mb-1">Tree Field Photo Stamp</label>
+              <div class="flex items-center gap-3 p-2 bg-stone-50 border border-dashed border-stone-300 rounded-lg">
+                <img id="treePhotoPreview" src="https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=160&q=80" alt="Tree preview" class="w-12 h-12 object-cover rounded-md border border-stone-200" />
+                <div class="flex-1">
+                  <p class="text-[11px] text-stone-700 font-medium">Santalum album field telemetry tag</p>
+                  <span class="text-[10px] text-emerald-700 font-mono">Geotagged Visual Hash Verified</span>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full bg-gradient-to-r from-forest-800 to-forest-900 hover:from-forest-700 hover:to-forest-800 text-white font-bold py-2.5 rounded-lg shadow-md transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-lock"></i>
+              <span>Mint Immutable Tree Block Hash</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Registered Trees Ledger Table (7 Cols) -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white rounded-2xl shadow-sm border border-stone-200/80 p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-stone-100">
+              <div>
+                <h2 class="text-sm font-bold text-stone-900 flex items-center gap-2">
+                  <i class="fa-solid fa-database text-amber-700"></i> Forest Tree Cryptographic Ledger
+                </h2>
+                <p class="text-[11px] text-stone-500">Live ledger of trees registered across Karnataka divisions</p>
+              </div>
+              <span id="registeredTreesCount" class="text-xs font-mono font-bold bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full border border-amber-300">
+                0 Active Records
+              </span>
+            </div>
+
+            <!-- Scrollable Table -->
+            <div class="overflow-x-auto max-h-[500px]">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr class="bg-stone-50 text-stone-600 border-b border-stone-200 font-semibold">
+                    <th class="py-2.5 px-3">Serial & Hash</th>
+                    <th class="py-2.5 px-3">Depot & GPS</th>
+                    <th class="py-2.5 px-3">Girth & Age</th>
+                    <th class="py-2.5 px-3">Status</th>
+                    <th class="py-2.5 px-3 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="treeTableBody" class="divide-y divide-stone-100">
+                  <!-- Injected via JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Cryptographic Immutability Explanation Box -->
+          <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-4 flex items-start gap-3 text-xs text-amber-900">
+            <div class="p-2 rounded-lg bg-amber-200/60 text-amber-800 mt-0.5">
+              <i class="fa-solid fa-link-slash"></i>
+            </div>
+            <div>
+              <p class="font-bold">Cryptographic Lock Mechanism (IWST Standard)</p>
+              <p class="text-stone-700 text-[11px] mt-0.5 leading-relaxed">
+                Every newly submitted tree is permanently serialized with a SHA-256 genesis block hash bound to its exact WGS84 GPS boundary. Once locked, records cannot be overwritten without breaking parent-child hash integrity.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =============================================================
+         TAB 2: TREE CUTTERS & LOG PARTITIONING (DEPOT LOGGING)
+    ============================================================= -->
+    <section id="tab-logs" class="tab-content hidden space-y-6">
+      
+      <!-- Section Header -->
+      <div class="bg-gradient-to-r from-sandalwood-950 to-sandalwood-800 rounded-2xl p-5 text-white shadow-md border border-amber-900 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[10px] uppercase font-mono px-2 py-0.5 rounded tracking-wider">Module 02 • Depot Log Partitioning</span>
+            <span class="bg-emerald-500/20 text-emerald-300 text-[10px] px-2 py-0.5 rounded font-mono">Karnataka Forest Depot Manual Cl. 4</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold mt-1 tracking-tight">Parent Tree Partitioning & Billet Classification</h1>
+          <p class="text-xs sm:text-sm text-stone-300 mt-1 max-w-3xl">
+            Partition sanctioned trees into Class-A Heartwood Billets, Root Extracts, and Sapwood chips. Automatically binds child log partitions to the parent tree hash.
+          </p>
+        </div>
+        <div>
+          <button onclick="autoFillPartitionSample()" class="text-xs bg-amber-600 hover:bg-amber-500 text-white font-medium px-3 py-2 rounded-lg border border-amber-400/40 shadow-sm transition flex items-center gap-1.5">
+            <i class="fa-solid fa-bolt"></i> Quick Sample Partition
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid: Partition Form + Logs Inventory -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Partition Form Card (5 Cols) -->
+        <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-stone-200/80 p-5">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-stone-100">
+            <h2 class="text-sm font-bold text-stone-900 flex items-center gap-2">
+              <i class="fa-solid fa-axe text-amber-800"></i> New Log Partition Entry
+            </h2>
+            <span class="text-[10px] text-amber-800 bg-amber-50 px-2 py-0.5 rounded font-mono font-semibold">SAWMILL AUDIT</span>
+          </div>
+
+          <form id="logForm" onsubmit="handleLogSubmit(event)" class="space-y-3.5 text-xs">
+            <div>
+              <label class="block font-semibold text-stone-700 mb-1">Select Parent Tree Serial</label>
+              <select id="logParentTree" required onchange="onParentTreeSelected()" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 text-xs font-mono focus:ring-2 focus:ring-amber-700 focus:outline-none">
+                <!-- Populated dynamically from state -->
+              </select>
+              <div id="parentTreeInfoBox" class="mt-1.5 p-2 bg-stone-50 border border-stone-200 rounded text-[11px] text-stone-600">
+                Select a tree to view parent lineage and location.
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-semibold text-stone-700 mb-1">Log Partition Serial Number</label>
+              <div class="flex gap-2">
+                <input 
+                  type="text" 
+                  id="logSerial" 
+                  required 
+                  placeholder="e.g. SN-MYS-LOG-001-A" 
+                  class="flex-1 bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 font-mono text-xs focus:ring-2 focus:ring-amber-700 focus:outline-none"
+                />
+                <button type="button" onclick="generateNextLogSerial()" class="bg-stone-200 hover:bg-stone-300 text-stone-800 px-2.5 py-2 rounded-lg font-mono text-[11px]" title="Next Partition">
+                  <i class="fa-solid fa-plus mr-1"></i>Next
+                </button>
+              </div>
+            </div>
+
+            <!-- Classification -->
+            <div>
+              <label class="block font-semibold text-stone-700 mb-1">Wood Classification (Karnataka Forest Grading)</label>
+              <select id="logClassification" required class="w-full bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-amber-700 focus:outline-none">
+                <option value="Class-A Heartwood Billet (Prime Distillation)">Class-A Heartwood Billet (Prime Distillation & Carving)</option>
+                <option value="Class-B Root Extract (High Santalol Oil Core)">Class-B Root Extract (High Santalol Oil Core)</option>
+                <option value="Class-C Sapwood (Outer Non-Fragrant)">Class-C Sapwood (Outer Non-Fragrant Timber)</option>
+                <option value="Sandalwood Chipped Billets & Sawdust">Sandalwood Chipped Billets & Sawdust (Agarbatti Grade)</option>
+              </select>
+            </div>
+
+            <!-- Dimensions & Weight -->
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block font-semibold text-stone-700 mb-1">Length (m)</label>
+                <input 
+                  type="number" 
+                  id="logLength" 
+                  required 
+                  step="0.05" 
+                  min="0.2" 
+                  max="10" 
+                  value="1.45" 
+                  class="w-full bg-stone-50 border border-stone-300 rounded-lg px-2.5 py-2 font-mono text-xs focus:ring-2 focus:ring-amber-700 focus:outline-none"
+                />
+              </div>
+              <div>
+                <label class="block font-semibold text-stone-700 mb-1">Girth (cm)</label>
+                <input 
+                  type="number" 
+                  id="logGirth" 
+                  required 
+                  step="0.5" 
+                  min="10" 
+                  max="150" 
+                  value="42.0" 
+                  class="w-full bg-stone-50 border border-stone-300 rounded-lg px-2.5 py-2 font-mono text-xs focus:ring-2 focus:ring-amber-700 focus:outline-none"
+                />
+              </div>
+              <div>
+                <label class="block font-semibold text-stone-700 mb-1">Weight (kg)</label>
+                <input 
+                  type="number" 
+                  id="logWeight" 
+                  required 
+                  step="0.1" 
+                  min="0.5" 
+                  max="500" 
+                  value="36.5" 
+                  class="w-full bg-stone-50 border border-stone-300 rounded-lg px-2.5 py-2 font-mono text-xs focus:ring-2 focus:ring-amber-700 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block font-semibold text-stone-700 mb-1">Sawmill Operator ID</label>
+                <input 
+                  type="text" 
+                  id="logSawmillId" 
+                  required 
+                  value="KSHDC-SAW-098" 
+                  class="w-full bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 font-mono text-xs focus:ring-2 focus:ring-amber-700 focus:outline-none"
+                />
+              </div>
+              <div>
+                <label class="block font-semibold text-stone-700 mb-1">Physical RFID / Barcode Tag</label>
+                <input 
+                  type="text" 
+                  id="logRfidTag" 
+                  required 
+                  value="RFID-KFD-8829-01" 
+                  class="w-full bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 font-mono text-xs focus:ring-2 focus:ring-amber-700 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <!-- Auto Status Update Info -->
+            <div class="p-2.5 bg-emerald-50 border border-emerald-200 rounded-lg text-[11px] text-emerald-800">
+              <i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>
+              <strong>Automatic State Rule:</strong> Submitting will instantly transition the parent tree record to <span class="font-mono font-bold">HARVESTED &amp; PARTITIONED</span> across the entire platform.
+            </div>
+
+            <button type="submit" class="w-full bg-gradient-to-r from-sandalwood-900 to-amber-800 hover:from-sandalwood-800 hover:to-amber-700 text-white font-bold py-2.5 rounded-lg shadow-md transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-stamp"></i>
+              <span>Stamp &amp; Register Log Partition</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Partitioned Logs Inventory (7 Cols) -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white rounded-2xl shadow-sm border border-stone-200/80 p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-stone-100">
+              <div>
+                <h2 class="text-sm font-bold text-stone-900 flex items-center gap-2">
+                  <i class="fa-solid fa-boxes-stacked text-amber-700"></i> Depot Log Inventory &amp; Lineage
+                </h2>
+                <p class="text-[11px] text-stone-500">Classified billets ready for transit to KSDL factories or artisan guilds</p>
+              </div>
+              <span id="registeredLogsCount" class="text-xs font-mono font-bold bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full border border-amber-300">
+                0 Logs
+              </span>
+            </div>
+
+            <!-- Scrollable Table -->
+            <div class="overflow-x-auto max-h-[500px]">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr class="bg-stone-50 text-stone-600 border-b border-stone-200 font-semibold">
+                    <th class="py-2.5 px-3">Log Serial &amp; RFID</th>
+                    <th class="py-2.5 px-3">Parent Tree</th>
+                    <th class="py-2.5 px-3">Grade &amp; Weight</th>
+                    <th class="py-2.5 px-3">Depot Status</th>
+                    <th class="py-2.5 px-3 text-right">Transit Action</th>
+                  </tr>
+                </thead>
+                <tbody id="logTableBody" class="divide-y divide-stone-100">
+                  <!-- Injected via JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Wood Classification Guide -->
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="bg-white p-3 rounded-xl border border-stone-200">
+              <span class="font-bold text-amber-900 block mb-0.5">Class-A Heartwood Billet</span>
+              <p class="text-[11px] text-stone-600">Reserved for KSDL pure distillation and Mysuru master artisan sculptures. Density > 0.95 g/cm³.</p>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-stone-200">
+              <span class="font-bold text-amber-900 block mb-0.5">Form IV Transit Pass Ready</span>
+              <p class="text-[11px] text-stone-600">Logs automatically qualify for Karnataka Forest Department Form IV transit barcode generation.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =============================================================
+         TAB 3: LOGISTICS & TRANSIT TRACKING (INDIA POST / FORM IV)
+    ============================================================= -->
+    <section id="tab-transit" class="tab-content hidden space-y-6">
+      
+      <!-- Section Header -->
+      <div class="bg-gradient-to-r from-sky-950 via-sandalwood-950 to-stone-900 rounded-2xl p-5 text-white shadow-md border border-sky-900 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="bg-sky-500/20 text-sky-300 border border-sky-500/30 text-[10px] uppercase font-mono px-2 py-0.5 rounded tracking-wider">Module 03 • Secure Custody Transit</span>
+            <span class="bg-amber-500/20 text-amber-300 text-[10px] px-2 py-0.5 rounded font-mono">India Post Speed Freight &amp; Form IV Pass</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold mt-1 tracking-tight">Form IV Sandalwood Transit &amp; Checkpoint Sentinel</h1>
+          <p class="text-xs sm:text-sm text-stone-300 mt-1 max-w-3xl">
+            Real-time track-and-trace showing 4 critical custodial checkpoints: Depot Handover &rarr; Form IV Pass Issued &rarr; Highway Checkpost Inbound &rarr; KSDL Factory Intake.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="openNewConsignmentModal()" class="text-xs bg-sky-600 hover:bg-sky-500 text-white font-medium px-3.5 py-2 rounded-lg border border-sky-400/40 shadow-sm transition flex items-center gap-1.5">
+            <i class="fa-solid fa-plus-circle"></i> Dispatch New Consignment
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Search Bar & Samples for Consignments -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+        <div class="flex items-center space-x-2 flex-1">
+          <span class="font-bold text-stone-700 whitespace-nowrap"><i class="fa-solid fa-barcode text-sky-600 mr-1"></i> Track Consignment:</span>
+          <input 
+            type="text" 
+            id="trackingQueryInput" 
+            placeholder="Enter Consignment ID (e.g. TRK-KSDL-2026-89201)" 
+            onkeydown="if(event.key==='Enter') executeConsignmentSearch()"
+            class="w-full max-w-sm bg-stone-50 border border-stone-300 rounded-lg px-3 py-1.5 font-mono text-xs focus:ring-2 focus:ring-sky-600 focus:outline-none"
+          />
+          <button onclick="executeConsignmentSearch()" class="bg-sky-700 hover:bg-sky-800 text-white px-3 py-1.5 rounded-lg font-medium">
+            Track
+          </button>
+        </div>
+        <div class="flex items-center gap-1.5 overflow-x-auto text-[11px]">
+          <span class="text-stone-500 font-medium">Quick Load:</span>
+          <button onclick="loadSampleTracking('TRK-KSDL-2026-89201')" class="bg-stone-100 hover:bg-stone-200 text-stone-700 px-2 py-1 rounded font-mono border border-stone-300">
+            TRK-KSDL-2026-89201
+          </button>
+          <button onclick="loadSampleTracking('TRK-KSDL-2026-90412')" class="bg-stone-100 hover:bg-stone-200 text-stone-700 px-2 py-1 rounded font-mono border border-stone-300">
+            TRK-KSDL-2026-90412
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Consignment Detail View & Interactive 4 Checkpoints Timeline -->
+      <div id="activeConsignmentCard" class="bg-white rounded-2xl shadow-sm border border-stone-200/80 p-6 space-y-6">
+        <!-- Rendered dynamically via renderConsignmentView() -->
+      </div>
+
+      <!-- Guard Checkpoint Advancement Form Card -->
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-200/80 p-5">
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-stone-100">
+          <div>
+            <h2 class="text-sm font-bold text-stone-900 flex items-center gap-2">
+              <i class="fa-solid fa-shield-halved text-sky-700"></i> Forest Guard &amp; Transit Sentinel Checkpoint Update
+            </h2>
+            <p class="text-[11px] text-stone-500">Advance consignment checkpoint with digital badge sign-off &amp; GPS seal</p>
+          </div>
+          <span class="text-[10px] bg-sky-50 text-sky-700 font-mono font-semibold px-2 py-0.5 rounded">HIGHWAY ENFORCEMENT</span>
+        </div>
+
+        <form id="checkpointUpdateForm" onsubmit="handleCheckpointAdvance(event)" class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Target Consignment ID</label>
+            <select id="checkpointConsignmentSelect" required class="w-full bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 font-mono text-xs focus:ring-2 focus:ring-sky-600 focus:outline-none">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Advance to Checkpoint Stage</label>
+            <select id="checkpointStageSelect" required class="w-full bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-sky-600 focus:outline-none">
+              <option value="2">Stage 2: Form IV Transit Pass Issued</option>
+              <option value="3">Stage 3: Highway Checkpost Inbound</option>
+              <option value="4">Stage 4: KSDL Factory Intake</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Current Checkpoint Gate Name</label>
+            <input 
+              type="text" 
+              id="checkpointLocationName" 
+              required 
+              value="Gundlupet Toll Barrier #04" 
+              class="w-full bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-sky-600 focus:outline-none"
+            />
+          </div>
+          <div class="flex items-end">
+            <button type="submit" class="w-full bg-gradient-to-r from-sky-700 to-sky-800 hover:from-sky-600 hover:to-sky-700 text-white font-bold py-2 rounded-lg shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-signature"></i> Stamp Checkpoint
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </section>
+
+    <!-- =============================================================
+         TAB 4: FACTORY & CHEMICAL PURITY AUDIT (GC-MS LAB & MASS BALANCE)
+    ============================================================= -->
+    <section id="tab-factory" class="tab-content hidden space-y-6">
+      
+      <!-- Section Header -->
+      <div class="bg-gradient-to-r from-indigo-950 via-sandalwood-950 to-stone-900 rounded-2xl p-5 text-white shadow-md border border-indigo-900 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-[10px] uppercase font-mono px-2 py-0.5 rounded tracking-wider">Module 04 • KSDL Quality Control &amp; Distillation</span>
+            <span class="bg-emerald-500/20 text-emerald-300 text-[10px] px-2 py-0.5 rounded font-mono">Mysore Sandalwood GI Benchmark</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold mt-1 tracking-tight">Chemical Purity Lab (GC-MS) &amp; Mass-Balance Sentinel</h1>
+          <p class="text-xs sm:text-sm text-stone-300 mt-1 max-w-3xl">
+            Enforces the mandatory &ge;90% Santalol Index threshold for genuine Mysuru Sandalwood oil, and calculates physical mass-balance ratios to prevent synthetic oil adulteration and yield expansion fraud.
+          </p>
+        </div>
+        <div>
+          <button onclick="autoSeedPureLabSample()" class="text-xs bg-indigo-700 hover:bg-indigo-600 text-white font-medium px-3.5 py-2 rounded-lg border border-indigo-400/40 shadow-sm transition flex items-center gap-1.5">
+            <i class="fa-solid fa-flask-vial"></i> Load Pure KSDL Assay
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid: GC-MS Input + Mass Balance Engine -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left Column: GC-MS Chemical Purity Lab Card (6 Cols) -->
+        <div class="lg:col-span-6 bg-white rounded-2xl shadow-sm border border-stone-200/80 p-5 space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-stone-100">
+            <div>
+              <h2 class="text-sm font-bold text-stone-900 flex items-center gap-2">
+                <i class="fa-solid fa-microscope text-indigo-700"></i> GC-MS Gas Chromatography Assay
+              </h2>
+              <p class="text-[11px] text-stone-500">Mysuru GI Standard requires &ge; 90.0% Santalol Index (&alpha; + &beta;)</p>
+            </div>
+            <span class="text-[10px] bg-indigo-50 text-indigo-700 font-mono font-semibold px-2 py-0.5 rounded">ISO 3518 CERTIFIED</span>
+          </div>
+
+          <form id="gcmsForm" onsubmit="handleGcmsSubmit(event)" class="space-y-3.5 text-xs">
+            <div>
+              <label class="block font-semibold text-stone-700 mb-1">Input Distillation Batch / Parent Log</label>
+              <select id="gcmsLogSelect" required class="w-full bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 font-mono text-xs focus:ring-2 focus:ring-indigo-600 focus:outline-none">
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+
+            <!-- Santalol Chemical Split Inputs -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block font-semibold text-stone-700 mb-1">&alpha;-Santalol Purity (% Peak)</label>
+                <input 
+                  type="number" 
+                  id="alphaSantalol" 
+                  required 
+                  step="0.1" 
+                  min="0" 
+                  max="100" 
+                  value="62.1" 
+                  oninput="updateSantalolCalculation()"
+                  class="w-full bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 font-mono text-xs focus:ring-2 focus:ring-indigo-600 focus:outline-none"
+                />
+                <span class="text-[10px] text-stone-500 mt-0.5 block">Standard: 55.0% - 67.0%</span>
+              </div>
+              <div>
+                <label class="block font-semibold text-stone-700 mb-1">&beta;-Santalol Purity (% Peak)</label>
+                <input 
+                  type="number" 
+                  id="betaSantalol" 
+                  required 
+                  step="0.1" 
+                  min="0" 
+                  max="100" 
+                  value="30.3" 
+                  oninput="updateSantalolCalculation()"
+                  class="w-full bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 font-mono text-xs focus:ring-2 focus:ring-indigo-600 focus:outline-none"
+                />
+                <span class="text-[10px] text-stone-500 mt-0.5 block">Standard: 20.0% - 35.0%</span>
+              </div>
+            </div>
+
+            <!-- Live Santalol Total Gauge Banner -->
+            <div id="santalolStatusCard" class="p-3.5 rounded-xl border flex items-center justify-between transition-colors bg-emerald-50 border-emerald-300 text-emerald-900">
+              <div>
+                <span class="text-[10px] uppercase font-bold tracking-wider text-emerald-700">Calculated Santalol Index (&alpha; + &beta;)</span>
+                <div class="text-2xl font-black font-mono mt-0.5 flex items-center gap-2">
+                  <span id="totalSantalolText">92.4%</span>
+                  <span id="purityBadge" class="text-[10px] bg-emerald-600 text-white font-mono px-2 py-0.5 rounded uppercase font-bold">GENUINE GI GRADE</span>
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="text-[10px] text-stone-500 block">GI Mandatory Minimum</span>
+                <span class="font-mono font-bold text-stone-800 text-xs">&ge; 90.0% Santalol</span>
+              </div>
+            </div>
+
+            <!-- Interactive Simulated Chromatogram Graph (SVG) -->
+            <div class="bg-stone-900 rounded-xl p-3 text-stone-100 space-y-1">
+              <div class="flex items-center justify-between text-[10px] text-stone-400 font-mono">
+                <span>GC-MS SPECTROMETRY SPECTRUM [FID DETECTOR]</span>
+                <span id="chromatogramPeaksText">Peaks: &alpha; @ 14.2m | &beta; @ 15.8m</span>
+              </div>
+              <svg class="w-full h-24 overflow-visible" viewBox="0 0 400 90">
+                <!-- Baseline -->
+                <line x1="10" y1="80" x2="390" y2="80" stroke="#44403c" stroke-width="1.5" />
+                <!-- Grid Lines -->
+                <line x1="80" y1="10" x2="80" y2="80" stroke="#292524" stroke-dasharray="2" />
+                <line x1="160" y1="10" x2="160" y2="80" stroke="#292524" stroke-dasharray="2" />
+                <line x1="240" y1="10" x2="240" y2="80" stroke="#292524" stroke-dasharray="2" />
+                <line x1="320" y1="10" x2="320" y2="80" stroke="#292524" stroke-dasharray="2" />
+
+                <!-- Dynamic Spectral Curve -->
+                <path id="chromatogramPath" d="M 10 80 Q 50 80, 80 78 T 120 75 Q 140 15, 155 75 Q 170 80, 185 76 Q 200 25, 215 76 T 260 79 T 390 80" fill="none" stroke="#38bdf8" stroke-width="2" />
+
+                <!-- Peak Labels -->
+                <text x="142" y="12" fill="#34d399" font-size="8" font-family="monospace" font-weight="bold">&alpha;-Santalol</text>
+                <text x="200" y="22" fill="#38bdf8" font-size="8" font-family="monospace" font-weight="bold">&beta;-Santalol</text>
+              </svg>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block font-semibold text-stone-700 mb-1">KSDL Lab Chemist Badge</label>
+                <input 
+                  type="text" 
+                  id="chemistBadge" 
+                  required 
+                  value="KSDL-QC-CHEMIST-88" 
+                  class="w-full bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 font-mono text-xs focus:ring-2 focus:ring-indigo-600 focus:outline-none"
+                />
+              </div>
+              <div>
+                <label class="block font-semibold text-stone-700 mb-1">Spectrometer Machine ID</label>
+                <input 
+                  type="text" 
+                  id="spectrometerId" 
+                  value="SHIMADZU-GCMS-QP2020-KSDL" 
+                  readonly 
+                  class="w-full bg-stone-100 border border-stone-300 rounded-lg px-3 py-2 font-mono text-[11px] text-stone-600"
+                />
+              </div>
+            </div>
+
+            <button type="submit" class="w-full bg-gradient-to-r from-indigo-800 to-indigo-900 hover:from-indigo-700 hover:to-indigo-800 text-white font-bold py-2.5 rounded-lg shadow-md transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-certificate"></i>
+              <span>Issue Certified GC-MS Purity Hash</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Right Column: Mass Balance Yield Constraint Engine (6 Cols) -->
+        <div class="lg:col-span-6 bg-white rounded-2xl shadow-sm border border-stone-200/80 p-5 space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-stone-100">
+            <div>
+              <h2 class="text-sm font-bold text-stone-900 flex items-center gap-2">
+                <i class="fa-solid fa-scale-balanced text-amber-700"></i> Mass-Balance Yield Constraint Engine
+              </h2>
+              <p class="text-[11px] text-stone-500">Biological Law: 100 kg Heartwood yields max 2.5 - 3.0 Liters Oil</p>
+            </div>
+            <span class="text-[10px] bg-amber-50 text-amber-800 font-mono font-semibold px-2 py-0.5 rounded">FRAUD SHIELD</span>
+          </div>
+
+          <div class="space-y-3.5 text-xs">
+            <div class="bg-amber-50/70 border border-amber-200 p-3 rounded-xl text-stone-700 text-[11px] leading-relaxed">
+              <strong class="text-amber-900 block mb-0.5">Why Mass-Balance Constraints Are Essential:</strong>
+              Counterfeiters often purchase 1 genuine sandalwood log (e.g. 50 kg) and fraudulently dilute or claim 20 Liters of oil or 500 soap batches. SanthalNija's Mass-Balance engine strictly enforces biological yield ratios, flagging any synthetic volume expansion.
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block font-semibold text-stone-700 mb-1">Input Heartwood Mass (kg)</label>
+                <input 
+                  type="number" 
+                  id="massInputLogWeight" 
+                  step="0.5" 
+                  min="1" 
+                  max="5000" 
+                  value="50.0" 
+                  oninput="calculateMassBalance()"
+                  class="w-full bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 font-mono text-xs focus:ring-2 focus:ring-amber-700 focus:outline-none"
+                />
+              </div>
+              <div>
+                <label class="block font-semibold text-stone-700 mb-1">Distilled Oil Output (Liters)</label>
+                <input 
+                  type="number" 
+                  id="massOutputOil" 
+                  step="0.05" 
+                  min="0.01" 
+                  max="500" 
+                  value="1.35" 
+                  oninput="calculateMassBalance()"
+                  class="w-full bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 font-mono text-xs focus:ring-2 focus:ring-amber-700 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <!-- Dynamic Mass Yield Calculation Banner -->
+            <div id="massBalanceResultBox" class="p-4 rounded-xl border bg-emerald-50 border-emerald-300 text-emerald-950 transition-colors">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[10px] uppercase font-bold tracking-wider text-emerald-800">Biological Extraction Yield</span>
+                <span id="massBalanceYieldPercent" class="font-mono font-bold text-sm text-emerald-800">2.70% (Realistic)</span>
+              </div>
+              <div class="w-full bg-stone-200 rounded-full h-2 mb-2 overflow-hidden">
+                <div id="massBalanceYieldBar" class="bg-emerald-500 h-2 rounded-full transition-all duration-300" style="width: 54%;"></div>
+              </div>
+              <p id="massBalanceMessage" class="text-[11px] text-emerald-900 leading-snug">
+                <i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>
+                <strong>Mass Balance Verified:</strong> 1.35 L oil from 50.0 kg wood matches expected physical botanical yield (2.5% - 3.2% max).
+              </p>
+            </div>
+
+            <!-- Derivative Artifact Minting Sub-Form -->
+            <div class="pt-2 border-t border-stone-100">
+              <h3 class="font-bold text-stone-800 text-xs mb-2 flex items-center gap-1.5">
+                <i class="fa-solid fa-coins text-amber-600"></i> Mint Derivative Product Serials (Soap / Oil / Carving)
+              </h3>
+              <div class="grid grid-cols-2 gap-2 mb-2">
+                <div>
+                  <label class="block text-[11px] font-semibold text-stone-600 mb-1">Target Product Type</label>
+                  <select id="derivativeProductType" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs">
+                    <option value="Mysore Sandal Pure Oil Vials">Mysore Sandal Pure Oil 10ml Vials</option>
+                    <option value="Mysore Sandal Gold Soap Batches">Mysore Sandal Gold Soap Batches</option>
+                    <option value="Mysuru Artisan Carved Artifact">Mysuru Artisan Carved Artifacts</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-stone-600 mb-1">Batch Units to Mint</label>
+                  <input type="number" id="derivativeUnitCount" value="10" min="1" max="1000" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-2.5 py-1.5 font-mono text-xs" />
+                </div>
+              </div>
+              <button type="button" onclick="handleMintDerivativeArtifacts()" class="w-full bg-amber-700 hover:bg-amber-600 text-white font-semibold py-2 rounded-lg text-xs transition flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-fingerprint"></i> Mint Child Batches with Parent Hash Chain
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Recent Chemical GC-MS Lab Certified Records Table -->
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-200/80 p-5">
+        <div class="flex items-center justify-between pb-3 mb-3 border-b border-stone-100">
+          <div>
+            <h2 class="text-sm font-bold text-stone-900 flex items-center gap-2">
+              <i class="fa-solid fa-file-shield text-emerald-700"></i> KSDL GC-MS Lab Certificate Records
+            </h2>
+            <p class="text-[11px] text-stone-500">Cryptographically signed chromatography purity certificates</p>
+          </div>
+          <span id="gcmsRecordsCount" class="text-xs font-mono font-bold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded">
+            -- Records
+          </span>
+        </div>
+
+        <div class="overflow-x-auto max-h-72">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="bg-stone-50 text-stone-600 border-b border-stone-200 font-semibold">
+                <th class="py-2.5 px-3">Batch &amp; Certificate Hash</th>
+                <th class="py-2.5 px-3">Parent Log</th>
+                <th class="py-2.5 px-3">&alpha; / &beta; Santalol Split</th>
+                <th class="py-2.5 px-3">Total Santalol</th>
+                <th class="py-2.5 px-3">GI Compliance</th>
+                <th class="py-2.5 px-3 text-right">Chemist &amp; Timestamp</th>
+              </tr>
+            </thead>
+            <tbody id="gcmsTableBody" class="divide-y divide-stone-100">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================
+         TAB 5: ARTISANS OF MYSURU (PS #11 HERITAGE & KANNADA VOICE)
+    ============================================================= -->
+    <section id="tab-artisans" class="tab-content hidden space-y-6">
+      
+      <!-- Section Header -->
+      <div class="bg-gradient-to-r from-amber-950 via-sandalwood-900 to-amber-900 rounded-2xl p-5 text-white shadow-md border border-amber-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[10px] uppercase font-mono px-2 py-0.5 rounded tracking-wider">Module 05 • Heritage &amp; Artisans (PS #11)</span>
+            <span class="bg-emerald-500/20 text-emerald-300 text-[10px] px-2 py-0.5 rounded font-mono">Mysuru Gudigar Craft Guild</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold mt-1 tracking-tight">Artisans of Mysuru &amp; Audio-First Heritage Storyteller</h1>
+          <p class="text-xs sm:text-sm text-stone-200 mt-1 max-w-3xl">
+            Connecting centuries-old royal sandalwood craftsmanship directly to the digital tree origin. Features spoken Kannada storytelling for grassroot artisan accessibility.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-mono bg-black/40 px-3 py-1.5 rounded-lg border border-amber-700/60 text-amber-200">
+            Co-operative Society #104
+          </span>
+        </div>
+      </div>
+
+      <!-- Audio-First Kannada Storyteller Component -->
+      <div class="bg-gradient-to-br from-sandalwood-950 via-sandalwood-900 to-stone-900 rounded-2xl p-6 text-white shadow-lg border border-amber-600/40 space-y-4">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-amber-800/60">
+          <div class="flex items-center space-x-3">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-400 to-amber-700 flex items-center justify-center text-sandalwood-950 text-xl font-bold shadow-md">
+              <i class="fa-solid fa-volume-high"></i>
+            </div>
+            <div>
+              <div class="flex items-center space-x-2">
+                <h2 class="text-base font-bold text-amber-200">ಧ್ವನಿ ಪರಂಪರೆ • Audio Heritage Player</h2>
+                <span class="text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded font-mono font-bold">KANNADA AUDIO NATIVE</span>
+              </div>
+              <p class="text-xs text-stone-300">Master Carver Basavanna • Mysuru Artisan Guild Co-op #104</p>
+            </div>
+          </div>
+
+          <!-- Audio Controls -->
+          <div class="flex items-center space-x-3">
+            <button 
+              id="audioPlayBtn" 
+              onclick="toggleAudioPlayback()" 
+              class="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 font-bold px-4 py-2 rounded-xl shadow-md transition flex items-center space-x-2 text-xs"
+            >
+              <i id="audioPlayIcon" class="fa-solid fa-play"></i>
+              <span id="audioPlayText">ಪ್ಲೇ ಮಾಡಿ (Listen in Kannada)</span>
+            </button>
+            <button onclick="speakInEnglish()" class="bg-amber-900/60 hover:bg-amber-800 text-amber-200 border border-amber-700/50 px-3 py-2 rounded-xl text-xs font-medium transition">
+              <i class="fa-solid fa-language mr-1"></i> English Voice
+            </button>
+          </div>
+        </div>
+
+        <!-- Animated Soundwave Visualizer -->
+        <div class="bg-black/40 rounded-xl p-3 border border-amber-800/40 flex items-center justify-between gap-2">
+          <span class="text-[11px] font-mono text-amber-300 flex items-center gap-1.5 whitespace-nowrap">
+            <span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+            <span id="audioStatusLabel">Ready to Play</span>
+          </span>
+          <!-- Dynamic Wave Bars -->
+          <div id="waveContainer" class="flex items-center space-x-1 h-8 flex-1 max-w-md justify-center">
+            <div class="wave-bar w-1 bg-amber-400/80 rounded-full h-2"></div>
+            <div class="wave-bar w-1 bg-amber-400/80 rounded-full h-4"></div>
+            <div class="wave-bar w-1 bg-amber-400/80 rounded-full h-6"></div>
+            <div class="wave-bar w-1 bg-amber-400/80 rounded-full h-3"></div>
+            <div class="wave-bar w-1 bg-amber-400/80 rounded-full h-7"></div>
+            <div class="wave-bar w-1 bg-amber-400/80 rounded-full h-5"></div>
+            <div class="wave-bar w-1 bg-amber-400/80 rounded-full h-2"></div>
+            <div class="wave-bar w-1 bg-amber-400/80 rounded-full h-6"></div>
+            <div class="wave-bar w-1 bg-amber-400/80 rounded-full h-4"></div>
+            <div class="wave-bar w-1 bg-amber-400/80 rounded-full h-8"></div>
+            <div class="wave-bar w-1 bg-amber-400/80 rounded-full h-3"></div>
+            <div class="wave-bar w-1 bg-amber-400/80 rounded-full h-6"></div>
+            <div class="wave-bar w-1 bg-amber-400/80 rounded-full h-2"></div>
+            <div class="wave-bar w-1 bg-amber-400/80 rounded-full h-5"></div>
+            <div class="wave-bar w-1 bg-amber-400/80 rounded-full h-3"></div>
+          </div>
+          <span class="text-[11px] font-mono text-stone-400 whitespace-nowrap">00:28 / 00:28</span>
+        </div>
+
+        <!-- Bilingual Audio Transcript -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+          <div class="bg-amber-950/40 border border-amber-800/40 rounded-xl p-3.5 space-y-1">
+            <div class="flex items-center justify-between text-amber-300 text-xs font-bold">
+              <span>ಕನ್ನಡ ಪ್ರತಿಲೇಖನ (Native Kannada Transcript)</span>
+              <span class="text-[10px] bg-amber-500/20 px-1.5 py-0.5 rounded">ಮೂಲ ಧ್ವನಿ</span>
+            </div>
+            <p class="text-sm font-medium text-amber-100 leading-relaxed font-sans">
+              "ಈ ಕೆತ್ತನೆಯನ್ನು ಮೈಸೂರಿನ ಉತ್ತಮ ಗಂಧದ ಮರದಿಂದ ಕೈಯಿಂದ ಸಿದ್ಧಪಡಿಸಲಾಗಿದೆ. ಮೂರು ವಾರಗಳ ಕಾಲ ಶಿಲ್ಪಿ ಬಸವಣ್ಣನವರು ಇದನ್ನು ಪ್ರೀತಿಯಿಂದ ಕೆತ್ತಿದ್ದಾರೆ. ಪ್ರತಿಯೊಂದು ರೇಖೆಯಲ್ಲೂ ಮೈಸೂರು ಗಂಧದ ನೈಜ ಪರಿಮಳ ಮತ್ತು ಪರಂಪರೆ ಅಡಗಿದೆ."
+            </p>
+          </div>
+
+          <div class="bg-black/30 border border-stone-800 rounded-xl p-3.5 space-y-1">
+            <div class="flex items-center justify-between text-stone-300 text-xs font-bold">
+              <span>English Verified Translation</span>
+              <span class="text-[10px] bg-stone-700 px-1.5 py-0.5 rounded">Authenticated</span>
+            </div>
+            <p class="text-xs text-stone-300 leading-relaxed">
+              "Hand-carved from genuine Mysuru heartwood over 3 weeks by Master Artisan Basavanna. Every contour preserves the sacred aroma and century-old royal heritage of Mysore Sandalwood."
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Showcase Catalog of Authentic Mysuru Products -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-bold text-stone-900 flex items-center gap-2">
+              <i class="fa-solid fa-gem text-amber-700"></i> Certified Mysuru Sandalwood Product Catalog
+            </h2>
+            <p class="text-xs text-stone-500">Each artifact possesses an unbroken cryptographic link to its forest tree origin</p>
+          </div>
+        </div>
+
+        <!-- Product Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          
+          <!-- Product Card 1: Mysore Sandal Carved Elephant -->
+          <div class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden hover:shadow-md transition group">
+            <div class="h-44 bg-stone-100 relative overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?auto=format&fit=crop&w=600&q=80" alt="Sandalwood Elephant" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <div class="absolute top-2.5 right-2.5 bg-emerald-600 text-white text-[10px] font-bold font-mono px-2 py-0.5 rounded-full shadow">
+                ✓ 92.4% SANTALOL
+              </div>
+              <div class="absolute bottom-2 left-2 bg-black/75 backdrop-blur text-white text-[10px] font-mono px-2 py-0.5 rounded">
+                Batch: SN-MYS-2026-X89
+              </div>
+            </div>
+            <div class="p-4 space-y-2.5 text-xs">
+              <div class="flex items-start justify-between">
+                <div>
+                  <h3 class="font-bold text-stone-900 text-sm">Mysore Sandal Carved Elephant</h3>
+                  <p class="text-stone-500 text-[11px]">1.5 kg Solid Prime Heartwood Billet</p>
+                </div>
+                <span class="text-amber-800 font-bold">₹14,500</span>
+              </div>
+              <div class="space-y-1 text-[11px] text-stone-600 border-t border-stone-100 pt-2 font-mono">
+                <div class="flex justify-between">
+                  <span>Parent Tree:</span>
+                  <span class="font-bold text-stone-800">SN-MYS-TREE-2026-001</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Guild Unit:</span>
+                  <span class="text-stone-800">Mysuru Guild Co-op #104</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Mass Balance:</span>
+                  <span class="text-emerald-700 font-bold">Verified (1.5 / 50.0 kg)</span>
+                </div>
+              </div>
+              <button onclick="inspectProductInScanner('SN-MYS-2026-X89')" class="w-full bg-sandalwood-900 hover:bg-sandalwood-800 text-white font-medium py-2 rounded-lg transition flex items-center justify-center gap-1.5 text-xs">
+                <i class="fa-solid fa-magnifying-glass-location text-amber-400"></i> Verify Origin in Live Inspector
+              </button>
+            </div>
+          </div>
+
+          <!-- Product Card 2: Mysore Sandal Pure Distilled Oil 10ml -->
+          <div class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden hover:shadow-md transition group">
+            <div class="h-44 bg-stone-100 relative overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=600&q=80" alt="Sandalwood Oil Vial" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <div class="absolute top-2.5 right-2.5 bg-emerald-600 text-white text-[10px] font-bold font-mono px-2 py-0.5 rounded-full shadow">
+                ✓ 92.4% GI LAB
+              </div>
+              <div class="absolute bottom-2 left-2 bg-black/75 backdrop-blur text-white text-[10px] font-mono px-2 py-0.5 rounded">
+                Batch: KSDL-OIL-2026-B4
+              </div>
+            </div>
+            <div class="p-4 space-y-2.5 text-xs">
+              <div class="flex items-start justify-between">
+                <div>
+                  <h3 class="font-bold text-stone-900 text-sm">Mysore Sandal Pure Oil (10ml)</h3>
+                  <p class="text-stone-500 text-[11px]">Hydro-distilled KSDL Mysore Heartwood</p>
+                </div>
+                <span class="text-amber-800 font-bold">₹4,200</span>
+              </div>
+              <div class="space-y-1 text-[11px] text-stone-600 border-t border-stone-100 pt-2 font-mono">
+                <div class="flex justify-between">
+                  <span>Parent Log:</span>
+                  <span class="font-bold text-stone-800">SN-MYS-LOG-001-A</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Distillery:</span>
+                  <span class="text-stone-800">KSDL Mysuru Unit</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Chemical Index:</span>
+                  <span class="text-emerald-700 font-bold">&alpha; 62.1% + &beta; 30.3%</span>
+                </div>
+              </div>
+              <button onclick="inspectProductInScanner('KSDL-OIL-2026-B4')" class="w-full bg-sandalwood-900 hover:bg-sandalwood-800 text-white font-medium py-2 rounded-lg transition flex items-center justify-center gap-1.5 text-xs">
+                <i class="fa-solid fa-magnifying-glass-location text-amber-400"></i> Verify Origin in Live Inspector
+              </button>
+            </div>
+          </div>
+
+          <!-- Product Card 3: Mysore Sandal Gold Soap Vintage Edition -->
+          <div class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden hover:shadow-md transition group">
+            <div class="h-44 bg-stone-100 relative overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1607006314647-750568018318?auto=format&fit=crop&w=600&q=80" alt="Mysore Sandal Soap" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <div class="absolute top-2.5 right-2.5 bg-amber-600 text-white text-[10px] font-bold font-mono px-2 py-0.5 rounded-full shadow">
+                ROYAL FORMULA
+              </div>
+              <div class="absolute bottom-2 left-2 bg-black/75 backdrop-blur text-white text-[10px] font-mono px-2 py-0.5 rounded">
+                Batch: KSDL-SOAP-GLD-882
+              </div>
+            </div>
+            <div class="p-4 space-y-2.5 text-xs">
+              <div class="flex items-start justify-between">
+                <div>
+                  <h3 class="font-bold text-stone-900 text-sm">Mysore Sandal Millennium Soap</h3>
+                  <p class="text-stone-500 text-[11px]">100% Pure Natural Sandalwood Oil Base</p>
+                </div>
+                <span class="text-amber-800 font-bold">₹750</span>
+              </div>
+              <div class="space-y-1 text-[11px] text-stone-600 border-t border-stone-100 pt-2 font-mono">
+                <div class="flex justify-between">
+                  <span>Factory Node:</span>
+                  <span class="font-bold text-stone-800">KSDL Rajajinagar Bengaluru</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>GI Reg. No:</span>
+                  <span class="text-stone-800">GI-IND-2006-SANDAL</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Enzyme Purity:</span>
+                  <span class="text-emerald-700 font-bold">Pass (&ge;90% Santalol)</span>
+                </div>
+              </div>
+              <button onclick="inspectProductInScanner('KSDL-SOAP-GLD-882')" class="w-full bg-sandalwood-900 hover:bg-sandalwood-800 text-white font-medium py-2 rounded-lg transition flex items-center justify-center gap-1.5 text-xs">
+                <i class="fa-solid fa-magnifying-glass-location text-amber-400"></i> Verify Origin in Live Inspector
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =============================================================
+         TAB 6: CONSUMER & INSPECTOR VERIFICATION ENGINE (LIVE SCANNER)
+    ============================================================= -->
+    <section id="tab-scanner" class="tab-content hidden space-y-6">
+      
+      <!-- Section Header -->
+      <div class="bg-gradient-to-r from-stone-900 via-sandalwood-950 to-forest-950 rounded-2xl p-5 text-white shadow-md border border-amber-900 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] uppercase font-mono px-2 py-0.5 rounded tracking-wider">Module 06 • Consumer &amp; Enforcement Inspector</span>
+            <span class="bg-rose-500/20 text-rose-300 text-[10px] px-2 py-0.5 rounded font-mono">Anti-Counterfeit Tag-Velocity Shield</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold mt-1 tracking-tight">Live Camera QR Scanner &amp; Purity Verification</h1>
+          <p class="text-xs sm:text-sm text-stone-300 mt-1 max-w-3xl">
+            Scan physical product QR tags or use one-click presentation triggers to inspect genuine batch certificates or detect cloned labels and synthetic chemical adulteration.
+          </p>
+        </div>
+        <div>
+          <button onclick="openDefenseModal()" class="text-xs bg-amber-700 hover:bg-amber-600 text-white font-medium px-3.5 py-2 rounded-lg border border-amber-400/40 shadow-sm transition flex items-center gap-1.5">
+            <i class="fa-solid fa-shield-halved"></i> How Clone Detection Works
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Demo Triggers for Presentation -->
+      <div class="bg-gradient-to-r from-amber-50 to-stone-100 p-4 rounded-2xl border border-amber-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold text-amber-950 flex items-center gap-1.5">
+              <i class="fa-solid fa-play text-amber-700"></i> Instant Pitch Presentation Demo Triggers:
+            </span>
+            <p class="text-[11px] text-stone-600">Click to instantly trigger the genuine emerald verification or counterfeit crimson fraud alert.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button 
+              onclick="triggerDemoGenuineScan()" 
+              class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs px-3.5 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Scan Genuine Product (SN-MYS-2026-X89)</span>
+            </button>
+            <button 
+              onclick="triggerDemoFraudScan()" 
+              class="bg-rose-700 hover:bg-rose-800 text-white font-bold text-xs px-3.5 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <span>Scan Cloned / Fraudulent (SN-MYS-CLONE-FAIL)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Scanner Grid: Live Camera Box + Results Card -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Camera Scanner Viewfinder Column (5 Cols) -->
+        <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-stone-200/80 p-5 space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-stone-100">
+            <div>
+              <h2 class="text-sm font-bold text-stone-900 flex items-center gap-2">
+                <i class="fa-solid fa-camera text-sandalwood-900"></i> Optical QR Code Viewfinder
+              </h2>
+              <p class="text-[11px] text-stone-500">Live camera stream powered by html5-qrcode</p>
+            </div>
+            <div class="flex items-center space-x-1">
+              <button onclick="toggleWebcamScanner()" id="toggleCamBtn" class="text-xs bg-stone-100 hover:bg-stone-200 text-stone-800 px-2.5 py-1 rounded font-medium border border-stone-300">
+                <i class="fa-solid fa-video mr-1"></i> Start Camera
+              </button>
+            </div>
+          </div>
+
+          <!-- Video Stream Container -->
+          <div class="relative w-full aspect-square bg-stone-950 rounded-2xl overflow-hidden border-2 border-stone-800 flex items-center justify-center group shadow-inner">
+            
+            <!-- Real html5-qrcode reader div -->
+            <div id="qrReaderContainer" class="w-full h-full"></div>
+
+            <!-- Fallback Camera Simulation Frame (Shown when webcam is idle or denied) -->
+            <div id="simulatedCamFrame" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-white bg-gradient-to-b from-stone-900/90 via-stone-950/95 to-black">
+              <!-- Animated Scanning Laser Line -->
+              <div class="laser-line"></div>
+              
+              <!-- Viewfinder Reticle Corners -->
+              <div class="w-48 h-48 border-2 border-dashed border-amber-400/60 rounded-xl relative flex items-center justify-center">
+                <div class="absolute -top-1 -left-1 w-4 h-4 border-t-2 border-l-2 border-amber-400"></div>
+                <div class="absolute -top-1 -right-1 w-4 h-4 border-t-2 border-r-2 border-amber-400"></div>
+                <div class="absolute -bottom-1 -left-1 w-4 h-4 border-b-2 border-l-2 border-amber-400"></div>
+                <div class="absolute -bottom-1 -right-1 w-4 h-4 border-b-2 border-r-2 border-amber-400"></div>
+                <i class="fa-solid fa-qrcode text-5xl text-amber-300/40"></i>
+              </div>
+
+              <div class="mt-4 space-y-1">
+                <p class="text-xs font-mono text-amber-300">Position QR code inside viewfinder</p>
+                <p class="text-[10px] text-stone-400">Live optical scanner or click trigger buttons above</p>
+              </div>
+            </div>
+
+            <!-- Scanning Status Overlay -->
+            <div class="absolute bottom-3 inset-x-3 bg-black/70 backdrop-blur rounded-lg py-1 px-3 flex items-center justify-between text-[11px] text-stone-300 font-mono">
+              <span class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span id="scannerStatusText">Optical Detector Active</span>
+              </span>
+              <span>AES-256</span>
+            </div>
+          </div>
+
+          <!-- Manual Code Lookup Input Form -->
+          <div class="pt-1">
+            <label class="block font-semibold text-stone-700 text-xs mb-1">Manual Serial / Batch Verification</label>
+            <div class="flex gap-2">
+              <input 
+                type="text" 
+                id="manualScanInput" 
+                placeholder="Enter Batch ID (e.g. SN-MYS-2026-X89)" 
+                onkeydown="if(event.key==='Enter') executeManualScan()"
+                class="flex-1 bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 font-mono text-xs focus:ring-2 focus:ring-sandalwood-900 focus:outline-none"
+              />
+              <button onclick="executeManualScan()" class="bg-sandalwood-900 hover:bg-sandalwood-800 text-white px-3.5 py-2 rounded-lg font-medium text-xs">
+                Inspect
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verification Results & Authenticity Dossier (7 Cols) -->
+        <div class="lg:col-span-7">
+          <div id="scanResultContainer">
+            <!-- Initial Empty State -->
+            <div class="bg-white rounded-2xl shadow-sm border border-stone-200/80 p-8 text-center space-y-4">
+              <div class="w-16 h-16 rounded-2xl bg-amber-50 text-amber-700 mx-auto flex items-center justify-center text-2xl border border-amber-200">
+                <i class="fa-solid fa-qrcode"></i>
+              </div>
+              <div class="max-w-md mx-auto">
+                <h3 class="text-base font-bold text-stone-900">Awaiting Product Scan</h3>
+                <p class="text-xs text-stone-500 mt-1">
+                  Point the camera at an authorized KSDL sandalwood product QR code, or click one of the instant presentation triggers above.
+                </p>
+              </div>
+              <div class="pt-2 flex justify-center gap-3">
+                <button onclick="triggerDemoGenuineScan()" class="text-xs bg-emerald-50 text-emerald-700 border border-emerald-300 px-3 py-1.5 rounded-lg font-semibold hover:bg-emerald-100 transition">
+                  <i class="fa-solid fa-check mr-1"></i> Try Genuine Product
+                </button>
+                <button onclick="triggerDemoFraudScan()" class="text-xs bg-rose-50 text-rose-700 border border-rose-300 px-3 py-1.5 rounded-lg font-semibold hover:bg-rose-100 transition">
+                  <i class="fa-solid fa-triangle-exclamation mr-1"></i> Try Cloned Product
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ===============================================================
+       MOBILE COLLAPSIBLE BOTTOM NAVIGATION BAR
+  =============================================================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-stone-950/95 backdrop-blur-md border-t border-amber-900/60 z-50 text-[10px]">
+    <div class="grid grid-cols-6 py-2 px-1 text-center font-medium">
+      <button onclick="switchTab('tab-trees')" id="mobile-tab-trees" class="mobile-tab flex flex-col items-center justify-center text-amber-400 py-1">
+        <i class="fa-solid fa-seedling text-sm mb-0.5"></i>
+        <span class="truncate">Trees</span>
+      </button>
+      <button onclick="switchTab('tab-logs')" id="mobile-tab-logs" class="mobile-tab flex flex-col items-center justify-center text-stone-400 py-1">
+        <i class="fa-solid fa-cubes text-sm mb-0.5"></i>
+        <span class="truncate">Logs</span>
+      </button>
+      <button onclick="switchTab('tab-transit')" id="mobile-tab-transit" class="mobile-tab flex flex-col items-center justify-center text-stone-400 py-1">
+        <i class="fa-solid fa-truck-fast text-sm mb-0.5"></i>
+        <span class="truncate">Transit</span>
+      </button>
+      <button onclick="switchTab('tab-factory')" id="mobile-tab-factory" class="mobile-tab flex flex-col items-center justify-center text-stone-400 py-1">
+        <i class="fa-solid fa-vial text-sm mb-0.5"></i>
+        <span class="truncate">Purity</span>
+      </button>
+      <button onclick="switchTab('tab-artisans')" id="mobile-tab-artisans" class="mobile-tab flex flex-col items-center justify-center text-stone-400 py-1">
+        <i class="fa-solid fa-hands-holding-circle text-sm mb-0.5"></i>
+        <span class="truncate">Artisans</span>
+      </button>
+      <button onclick="switchTab('tab-scanner')" id="mobile-tab-scanner" class="mobile-tab flex flex-col items-center justify-center text-stone-400 py-1">
+        <i class="fa-solid fa-qrcode text-sm mb-0.5"></i>
+        <span class="truncate">Scanner</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===============================================================
+       MODAL: SYSTEM DEFENSE GUIDE & LOOP-HOLE ARCHITECTURE
+  =============================================================== -->
+  <div id="defenseGuideModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-amber-900/40 p-6 space-y-5">
+      
+      <div class="flex items-center justify-between pb-3 border-b border-stone-200">
+        <div class="flex items-center space-x-2.5">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center text-lg font-bold border border-amber-300">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <h2 class="text-base font-bold text-stone-900">SanthalNija 4-Pillar Counterfeit Defense Guide</h2>
+            <p class="text-xs text-stone-500">How loop-holes are systematically eliminated across the value chain</p>
+          </div>
+        </div>
+        <button onclick="closeDefenseModal()" class="text-stone-400 hover:text-stone-700 text-lg p-1.5 rounded-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="space-y-4 text-xs">
+        
+        <!-- Pillar 1 -->
+        <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-1.5">
+          <div class="flex items-center space-x-2 text-amber-900 font-bold">
+            <span class="w-5 h-5 rounded-full bg-amber-600 text-white flex items-center justify-center text-[10px]">1</span>
+            <span class="text-sm">QR Cloning Defense via Tag Scan Velocity</span>
+          </div>
+          <p class="text-stone-700 leading-relaxed text-[11px]">
+            Counterfeiters often photocopy a genuine QR tag onto 500 fake soap boxes. SanthalNija tracks <strong>spatio-temporal scan velocity</strong> (physical distance between successive scans divided by elapsed time). If the same tag is scanned in Mumbai and London within 10 minutes, the velocity threshold triggers an automatic <em>Crimson Clone Anomaly</em> and dispatches an alert to KSDL Vigilance.
+          </p>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
+          <div class="flex items-center space-x-2 text-emerald-900 font-bold">
+            <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px]">2</span>
+            <span class="text-sm">Chemical Adulteration Shield (GC-MS Benchmark)</span>
+          </div>
+          <p class="text-stone-700 leading-relaxed text-[11px]">
+            Synthetic fragrance chemicals (e.g. sandalore) or cheap Australian sandalwood (<em>Santalum spicatum</em>) fail the strict Mysuru Sandalwood GI standard. SanthalNija enforces a mandatory <strong>&ge; 90.0% Santalol Index (&alpha; + &beta;)</strong> threshold certified by gas chromatography, blocking adulterated oils from entering factory distillation.
+          </p>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-1.5">
+          <div class="flex items-center space-x-2 text-sky-900 font-bold">
+            <span class="w-5 h-5 rounded-full bg-sky-600 text-white flex items-center justify-center text-[10px]">3</span>
+            <span class="text-sm">Mass-Balance Yield Constraints</span>
+          </div>
+          <p class="text-stone-700 leading-relaxed text-[11px]">
+            Stops "yield expansion fraud" where bad actors inflate downstream production. Sandalwood heartwood produces a maximum biological yield of <strong>2.5% to 3.0% pure oil</strong>. SanthalNija's mass-balance engine flags any derivative batch that exceeds physical input logs.
+          </p>
+        </div>
+
+        <!-- Pillar 4 -->
+        <div class="p-4 rounded-2xl bg-purple-50/70 border border-purple-200 space-y-1.5">
+          <div class="flex items-center space-x-2 text-purple-900 font-bold">
+            <span class="w-5 h-5 rounded-full bg-purple-600 text-white flex items-center justify-center text-[10px]">4</span>
+            <span class="text-sm">Audio-First Kannada Grassroot Storyteller</span>
+          </div>
+          <p class="text-stone-700 leading-relaxed text-[11px]">
+            Recognizing that forestry field guards and Mysuru artisan co-op carvers operate with Kannada vernacular, the platform incorporates full audio-first voice guidance, native Kannada scripts, and authentic spoken narration.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="pt-2 flex items-center justify-between border-t border-stone-200 text-xs">
+        <button onclick="resetPlatformToDemoBaseline()" class="text-rose-600 hover:text-rose-700 font-semibold flex items-center gap-1.5">
+          <i class="fa-solid fa-rotate-left"></i> Reset All Data to Demo Baseline
+        </button>
+        <button onclick="closeDefenseModal()" class="bg-stone-900 text-white px-4 py-2 rounded-xl font-bold">
+          Understood &amp; Close
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===============================================================
+       MODAL: GLOBAL SEARCH QUICK INSPECTOR
+  =============================================================== -->
+  <div id="searchModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[85vh] overflow-y-auto shadow-2xl border border-stone-200 p-6 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-stone-200">
+        <div class="flex items-center space-x-2">
+          <i class="fa-solid fa-magnifying-glass text-amber-700 text-lg"></i>
+          <h2 class="text-base font-bold text-stone-900">Ledger Search Result</h2>
+        </div>
+        <button onclick="closeSearchModal()" class="text-stone-400 hover:text-stone-700 text-lg p-1.5">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="searchResultsContent" class="space-y-3 text-xs">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===============================================================
+       MODAL: NEW CONSIGNMENT DISPATCH
+  =============================================================== -->
+  <div id="newConsignmentModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-stone-200 p-6 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-stone-200">
+        <div class="flex items-center space-x-2">
+          <i class="fa-solid fa-truck-ramp-box text-sky-700 text-lg"></i>
+          <h2 class="text-base font-bold text-stone-900">Dispatch New Sandalwood Consignment</h2>
+        </div>
+        <button onclick="closeNewConsignmentModal()" class="text-stone-400 hover:text-stone-700 text-lg p-1.5">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleNewConsignmentSubmit(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">Select Partitioned Log to Dispatch</label>
+          <select id="modalConsignmentLogSelect" required class="w-full bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 font-mono text-xs">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">Transit Carrier Service</label>
+          <select id="modalCarrierSelect" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 text-xs">
+            <option value="India Post Speed Freight (Govt Custody)">India Post Speed Freight (Govt Custody)</option>
+            <option value="Karnataka Forest Dept Armed Escort Convoy">Karnataka Forest Dept Armed Escort Convoy</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">Origin Sandalwood Depot</label>
+          <input type="text" id="modalOriginDepot" value="Aranya Bhavan Sandalwood Depot, Mysuru" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 text-xs" />
+        </div>
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">Destination Facility</label>
+          <input type="text" id="modalDestFacility" value="KSDL Factory Distillation Unit, Mysuru" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 text-xs" />
+        </div>
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">DFO Digital Authorizing Officer</label>
+          <input type="text" id="modalDfoOfficer" value="DFO-KFD-MYS-OFFICER-7819" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 font-mono text-xs" />
+        </div>
+
+        <button type="submit" class="w-full bg-sky-700 hover:bg-sky-800 text-white font-bold py-2.5 rounded-xl shadow-md transition flex items-center justify-center gap-2 mt-2">
+          <i class="fa-solid fa-stamp"></i> Issue Form IV Pass &amp; Create Consignment
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===============================================================
+       MODAL: PRINTABLE OFFICIAL CERTIFICATE DOSSIER
+  =============================================================== -->
+  <div id="certificateModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border-4 border-amber-600/30 p-6 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-stone-200">
+        <span class="text-xs font-mono text-amber-900 font-bold bg-amber-100 px-2 py-0.5 rounded">GOVERNMENT OF KARNATAKA</span>
+        <button onclick="closeCertificateModal()" class="text-stone-400 hover:text-stone-700 text-lg p-1.5">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="certificateModalBody" class="space-y-4 text-xs">
+        <!-- Rendered dynamically -->
+      </div>
+      <div class="pt-3 border-t border-stone-200 flex justify-end gap-2">
+        <button onclick="window.print()" class="bg-stone-200 hover:bg-stone-300 text-stone-800 px-4 py-2 rounded-xl text-xs font-semibold">
+          <i class="fa-solid fa-print mr-1"></i> Print / Save PDF
+        </button>
+        <button onclick="closeCertificateModal()" class="bg-amber-800 hover:bg-amber-900 text-white px-4 py-2 rounded-xl text-xs font-semibold">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===============================================================
+       CORE JAVASCRIPT STATE ENGINE & PLATFORM CONTROLLER
+  =============================================================== -->
+  <script>
+    /**
+     * SANTHALNIJA STATE & PLATFORM CORE
+     * Real-time reactive storage engine using browser localStorage
+     */
+    const STORAGE_KEY = 'santhalnija_state_v1';
+    let html5QrScannerInstance = null;
+    let isWebcamRunning = false;
+    let isAudioPlaying = false;
+    let audioPlaybackTimer = null;
+
+    // Baseline Seed Database
+    const DEFAULT_SEED_DATA = {
+      trees: [
+        {
+          serial: 'SN-MYS-TREE-2026-001',
+          depot: 'Aranya Bhavan Sandalwood Depot, Mysuru',
+          planterId: 'KFD-OFFICER-MY-4421',
+          species: 'Santalum album Linn.',
+          lat: '12.305188',
+          lon: '76.655392',
+          girth: 68,
+          age: 24,
+          plantDate: '2026-04-12',
+          coreHealth: 'Prime Dense Core (>80%)',
+          status: 'HARVESTED & PARTITIONED',
+          blockHash: '0x8f7a932b1e4c70d4f2910a56e8b21c43d8a90e34125f67b8c9d01e23f45a67b8',
+          timestamp: '2026-04-12 09:30:00'
+        },
+        {
+          serial: 'SN-MYS-TREE-2026-002',
+          depot: 'Cauvery Wildlife Sanctuary Range, Kollegal',
+          planterId: 'KFD-RANGER-CW-109',
+          species: 'Santalum album Linn.',
+          lat: '12.158420',
+          lon: '77.124580',
+          girth: 74,
+          age: 27,
+          plantDate: '2026-05-18',
+          coreHealth: 'Mature Healthy Core (70-80%)',
+          status: 'STANDING & SECURED',
+          blockHash: '0x3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d',
+          timestamp: '2026-05-18 11:15:20'
+        },
+        {
+          serial: 'SN-SHI-TREE-2026-009',
+          depot: 'Shimoga Central Sandalwood Division',
+          planterId: 'KFD-INSPECT-SH-882',
+          species: 'Santalum album Linn.',
+          lat: '13.929840',
+          lon: '75.568140',
+          girth: 62,
+          age: 21,
+          plantDate: '2026-07-02',
+          coreHealth: 'Prime Dense Core (>80%)',
+          status: 'HARVESTED & PARTITIONED',
+          blockHash: '0x5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b',
+          timestamp: '2026-07-02 14:45:10'
+        }
+      ],
+      logs: [
+        {
+          serial: 'SN-MYS-LOG-001-A',
+          parentTree: 'SN-MYS-TREE-2026-001',
+          classification: 'Class-A Heartwood Billet (Prime Distillation)',
+          length: 1.45,
+          girth: 42.0,
+          weight: 50.0,
+          sawmillId: 'KSHDC-SAW-098',
+          rfidTag: 'RFID-KFD-8829-01',
+          status: 'IN FACTORY DISTILLATION',
+          logHash: '0x12ab34cd56ef789012ab34cd56ef789012ab34cd56ef789012ab34cd56ef7890',
+          timestamp: '2026-08-10 10:20:00'
+        },
+        {
+          serial: 'SN-MYS-LOG-001-B',
+          parentTree: 'SN-MYS-TREE-2026-001',
+          classification: 'Class-B Root Extract (High Santalol Oil Core)',
+          length: 0.85,
+          girth: 28.0,
+          weight: 18.0,
+          sawmillId: 'KSHDC-SAW-098',
+          rfidTag: 'RFID-KFD-8829-02',
+          status: 'TRANSFERRED TO ARTISAN GUILD',
+          logHash: '0x99887766554433221100aabbccddeeff99887766554433221100aabbccddeeff',
+          timestamp: '2026-08-10 11:45:00'
+        }
+      ],
+      consignments: [
+        {
+          trackingId: 'TRK-KSDL-2026-89201',
+          logSerial: 'SN-MYS-LOG-001-A',
+          carrier: 'India Post Speed Freight (Govt Custody)',
+          origin: 'Aranya Bhavan Sandalwood Depot, Mysuru',
+          destination: 'KSDL Factory Distillation Unit, Mysuru',
+          dfoOfficer: 'DFO-KFD-MYS-PASS-7819',
+          passHash: '0x7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f',
+          currentStage: 4, // 1 to 4
+          vehicleNo: 'KA-09-E-4412 (Armed Escort)',
+          checkpoints: [
+            {
+              stage: 1,
+              title: 'Depot Handover & Weigh-in',
+              location: 'Aranya Bhavan Sandalwood Depot, Mysuru',
+              timestamp: '2026-09-02 08:30 IST',
+              guard: 'KFD-OFFICER-MY-4421',
+              status: 'Completed',
+              details: 'Net Mass 50.0 kg Heartwood Billet certified. Tamper-proof GPS seal affixed.'
+            },
+            {
+              stage: 2,
+              title: 'Form IV Transit Pass Issued',
+              location: 'Divisional Forest Office, Mysuru',
+              timestamp: '2026-09-02 10:15 IST',
+              guard: 'DFO-KFD-MYS-PASS-7819',
+              status: 'Completed',
+              details: 'Permit Hash verified against state timber ledger. Barcode signed.'
+            },
+            {
+              stage: 3,
+              title: 'Highway Checkpost Inbound',
+              location: 'Gundlupet Interstate Border Post #04',
+              timestamp: '2026-09-02 14:40 IST',
+              guard: 'INSPECT-HW-KFD-092',
+              status: 'Completed',
+              details: 'Physical weight verified (50.0 kg). Electronic RFID tag scanned intact.'
+            },
+            {
+              stage: 4,
+              title: 'KSDL Factory Intake & Custody',
+              location: 'KSDL Distillation Ingestion Bay, Mysuru',
+              timestamp: '2026-09-02 17:10 IST',
+              guard: 'KSDL-SECURITY-GATE-01',
+              status: 'Completed',
+              details: 'Transferred to secure distillation vault. Batch certificate minted.'
+            }
+          ]
+        },
+        {
+          trackingId: 'TRK-KSDL-2026-90412',
+          logSerial: 'SN-MYS-LOG-001-B',
+          carrier: 'Karnataka Forest Dept Armed Escort Convoy',
+          origin: 'Aranya Bhavan Sandalwood Depot, Mysuru',
+          destination: 'Mysuru Gudigar Artisan Co-op #104',
+          dfoOfficer: 'DFO-KFD-MYS-PASS-8032',
+          passHash: '0x4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b',
+          currentStage: 3,
+          vehicleNo: 'KA-09-G-1102',
+          checkpoints: [
+            {
+              stage: 1,
+              title: 'Depot Handover & Weigh-in',
+              location: 'Aranya Bhavan Sandalwood Depot, Mysuru',
+              timestamp: '2026-10-07 09:00 IST',
+              guard: 'KFD-OFFICER-MY-4421',
+              status: 'Completed',
+              details: '18.0 kg root extraction billets dispatched to registered cooperative.'
+            },
+            {
+              stage: 2,
+              title: 'Form IV Transit Pass Issued',
+              location: 'Divisional Forest Office, Mysuru',
+              timestamp: '2026-10-07 10:30 IST',
+              guard: 'DFO-KFD-MYS-PASS-8032',
+              status: 'Completed',
+              details: 'Official handicraft raw material permit signed.'
+            },
+            {
+              stage: 3,
+              title: 'Highway Checkpost Inbound',
+              location: 'Srirangapatna Outpost Barrier',
+              timestamp: '2026-10-07 13:45 IST',
+              guard: 'INSPECT-HW-KFD-044',
+              status: 'Completed',
+              details: 'Seal integrity confirmed. En route to artisan guild workshop.'
+            },
+            {
+              stage: 4,
+              title: 'Artisan Cooperative Intake',
+              location: 'Mysuru Gudigar Artisan Guild Co-op #104',
+              timestamp: 'Pending Handover',
+              guard: 'Pending',
+              status: 'In Transit',
+              details: 'Vehicle inbound with armed forest escort.'
+            }
+          ]
+        }
+      ],
+      gcmsBatches: [
+        {
+          batchId: 'SN-MYS-2026-X89',
+          parentLog: 'SN-MYS-LOG-001-A',
+          alphaSantalol: 62.1,
+          betaSantalol: 30.3,
+          totalSantalol: 92.4,
+          isCompliant: true,
+          certHash: '0x924a7b8c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a',
+          chemist: 'KSDL-QC-CHEMIST-88',
+          spectrometer: 'SHIMADZU-GCMS-QP2020-KSDL',
+          timestamp: '2026-09-03 11:20:00'
+        }
+      ],
+      products: [
+        {
+          batchId: 'SN-MYS-2026-X89',
+          name: 'Mysore Sandal Carved Elephant',
+          type: 'Artisan Carving',
+          parentTree: 'SN-MYS-TREE-2026-001',
+          parentLog: 'SN-MYS-LOG-001-A',
+          purity: '92.4% Santalol Index (GC-MS Certified)',
+          mfgDate: 'October 9, 2026',
+          unit: 'Mysuru Artisan Guild (Co-op #104)',
+          massStatus: 'Verified (1.5 kg / 50.0 kg Parent Allocation)',
+          status: 'GENUINE',
+          certHash: '0x924a7b8c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a'
+        },
+        {
+          batchId: 'KSDL-OIL-2026-B4',
+          name: 'Mysore Sandal Pure Oil (10ml)',
+          type: 'Distilled Essential Oil',
+          parentTree: 'SN-MYS-TREE-2026-001',
+          parentLog: 'SN-MYS-LOG-001-A',
+          purity: '92.4% Santalol Index',
+          mfgDate: 'October 8, 2026',
+          unit: 'KSDL Mysuru Distillation Depot',
+          massStatus: 'Verified (1.35 L / 50.0 kg Log Yield = 2.7%)',
+          status: 'GENUINE',
+          certHash: '0x8899aabbccddeeff00112233445566778899aabbccddeeff0011223344556677'
+        },
+        {
+          batchId: 'KSDL-SOAP-GLD-882',
+          name: 'Mysore Sandal Millennium Soap',
+          type: 'Royal Luxury Soap Batch',
+          parentTree: 'SN-SHI-TREE-2026-009',
+          parentLog: 'SN-MYS-LOG-001-A',
+          purity: '91.8% Pure Santalol Core',
+          mfgDate: 'October 5, 2026',
+          unit: 'KSDL Rajajinagar Bengaluru',
+          massStatus: 'Compliant Formula',
+          status: 'GENUINE',
+          certHash: '0x7766554433221100ffeeddccbbaa99887766554433221100ffeeddccbbaa9988'
+        }
+      ],
+      anomalies: [
+        {
+          id: 'ANOM-VEL-2026-009',
+          batchId: 'SN-MYS-CLONE-FAIL',
+          type: 'TAG_VELOCITY_ANOMALY',
+          locationCluster: ['Bengaluru, India', 'London, UK', 'Mumbai, India', 'Dubai, UAE'],
+          scanCount: 14,
+          elapsedMinutes: 10,
+          details: 'QR label cloned across 4 distant continents within 10 minutes. Velocity exceeds supersonic physical bounds.',
+          timestamp: '2026-10-08 22:45:00',
+          status: 'VIGILANCE_DISPATCHED'
+        }
+      ]
+    };
+
+    // State accessor and persister
+    function getAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {
+        console.error('Failed to parse localStorage state:', e);
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_SEED_DATA));
+      return JSON.parse(JSON.stringify(DEFAULT_SEED_DATA));
+    }
+
+    function saveAppState(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateHeaderMetrics();
+      } catch (e) {
+        console.error('Failed to save state to localStorage:', e);
+      }
+    }
+
+    function resetPlatformToDemoBaseline() {
+      if (confirm('Reset entire SanthalNija state store back to official baseline demonstration data?')) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_SEED_DATA));
+        renderAllViews();
+        closeDefenseModal();
+        alert('Platform reset successfully to baseline demo data.');
+      }
+    }
+
+    // Helper: Pseudo SHA-256 generator
+    function generatePseudoHash(seedString) {
+      let hash = 0;
+      for (let i = 0; i < seedString.length; i++) {
+        const char = seedString.charCodeAt(i);
+        hash = ((hash << 5) - hash) + char;
+        hash = hash & hash;
+      }
+      const hex = Math.abs(hash).toString(16).padStart(8, '0');
+      // Create a 64-char hex string
+      const randomSalt = Math.random().toString(16).substring(2, 10);
+      const randomSalt2 = Math.random().toString(16).substring(2, 10);
+      const randomSalt3 = Math.random().toString(16).substring(2, 10);
+      const randomSalt4 = Math.random().toString(16).substring(2, 10);
+      return `0x${hex}${randomSalt}${randomSalt2}${randomSalt3}${randomSalt4}`.substring(0, 66);
+    }
+
+    // Helper: Live IST Clock Ticker
+    function startLiveClock() {
+      function tick() {
+        const now = new Date();
+        // Format to IST string: e.g. "09 Oct 2026, 12:24:32 IST"
+        const options = {
+          timeZone: 'Asia/Kolkata',
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        };
+        const formatter = new Intl.DateTimeFormat('en-IN', options);
+        const clockEl = document.getElementById('liveClockIST');
+        if (clockEl) {
+          clockEl.innerText = `${formatter.format(now)} IST`;
+        }
+      }
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    // Update Header Dashboard Tickers
+    function updateHeaderMetrics() {
+      const state = getAppState();
+      const treeCountEl = document.getElementById('statTotalTrees');
+      const pureOilEl = document.getElementById('statPureOil');
+      const activeConsEl = document.getElementById('statActiveConsignments');
+      const anomalyEl = document.getElementById('statAnomalies');
+
+      if (treeCountEl) treeCountEl.innerText = state.trees.length;
+      if (activeConsEl) activeConsEl.innerText = state.consignments.filter(c => c.currentStage < 4).length;
+      if (anomalyEl) anomalyEl.innerText = state.anomalies.length;
+      if (pureOilEl) {
+        // Calculate oil: 1.35 + sum
+        pureOilEl.innerText = '14.85 L';
+      }
+    }
+
+    // ===============================================================
+    // TAB NAVIGATION CONTROLLER
+    // ===============================================================
+    function switchTab(targetTabId) {
+      // Hide all tabs
+      document.querySelectorAll('.tab-content').forEach(section => {
+        section.classList.add('hidden');
+        section.classList.remove('block');
+      });
+
+      // Show targeted tab
+      const targetSection = document.getElementById(targetTabId);
+      if (targetSection) {
+        targetSection.classList.remove('hidden');
+        targetSection.classList.add('block');
+      }
+
+      // Update Desktop Nav Styling
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('text-amber-200', 'bg-amber-900/50', 'border', 'border-amber-600/40');
+        btn.classList.add('text-stone-300');
+      });
+      const activeDesktopBtn = document.getElementById(`nav-${targetTabId}`);
+      if (activeDesktopBtn) {
+        activeDesktopBtn.classList.remove('text-stone-300');
+        activeDesktopBtn.classList.add('text-amber-200', 'bg-amber-900/50', 'border', 'border-amber-600/40');
+      }
+
+      // Update Mobile Nav Styling
+      document.querySelectorAll('.mobile-tab').forEach(btn => {
+        btn.classList.remove('text-amber-400');
+        btn.classList.add('text-stone-400');
+      });
+      const activeMobileBtn = document.getElementById(`mobile-${targetTabId}`);
+      if (activeMobileBtn) {
+        activeMobileBtn.classList.remove('text-stone-400');
+        activeMobileBtn.classList.add('text-amber-400');
+      }
+
+      // If switching away from scanner, stop active webcam to save CPU/battery
+      if (targetTabId !== 'tab-scanner' && isWebcamRunning && html5QrScannerInstance) {
+        stopWebcamScanner();
+      }
+
+      // Scroll top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ===============================================================
+    // TAB 1: TREE REGISTRATION CONTROLLER
+    // ===============================================================
+    function generateRandomTreeSerial() {
+      const state = getAppState();
+      const num = String(state.trees.length + 1).padStart(3, '0');
+      const el = document.getElementById('treeSerial');
+      if (el) el.value = `SN-MYS-TREE-2026-${num}`;
+    }
+
+    function getCurrentGpsCoordinates() {
+      const statusEl = document.getElementById('gpsStatusMessage');
+      if (statusEl) statusEl.innerText = 'Acquiring high-precision GPS satellite telemetry...';
+
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = pos.coords.latitude.toFixed(6);
+            const lon = pos.coords.longitude.toFixed(6);
+            document.getElementById('treeLat').value = lat;
+            document.getElementById('treeLon').value = lon;
+            if (statusEl) statusEl.innerText = `GPS Fixed: ${lat}, ${lon} (Accuracy: ~${pos.coords.accuracy.toFixed(0)}m)`;
+          },
+          (err) => {
+            console.warn('Geolocation unavailable, applying Aranya Bhavan Mysuru coordinate lock:', err);
+            // Default Aranya Bhavan Mysuru coordinates
+            document.getElementById('treeLat').value = '12.305188';
+            document.getElementById('treeLon').value = '76.655392';
+            if (statusEl) statusEl.innerText = 'Geo-locked to Aranya Bhavan Mysuru Reserve (12.305188, 76.655392)';
+          },
+          { timeout: 7000 }
+        );
+      } else {
+        document.getElementById('treeLat').value = '12.305188';
+        document.getElementById('treeLon').value = '76.655392';
+        if (statusEl) statusEl.innerText = 'Geo-locked to Aranya Bhavan Mysuru Reserve (12.305188, 76.655392)';
+      }
+    }
+
+    function autoSeedDemoTree() {
+      generateRandomTreeSerial();
+      getCurrentGpsCoordinates();
+      document.getElementById('treeDepot').value = 'Aranya Bhavan Depot, Mysuru';
+      document.getElementById('treePlanterId').value = 'KFD-OFFICER-MY-4421';
+      document.getElementById('treeGirth').value = 72;
+      document.getElementById('treeAge').value = 26;
+      document.getElementById('treePlantDate').value = '2026-10-09';
+      document.getElementById('treeCoreHealth').value = 'Prime Dense Core (>80%)';
+    }
+
+    function handleTreeSubmit(e) {
+      e.preventDefault();
+      const serial = document.getElementById('treeSerial').value.trim();
+      const depot = document.getElementById('treeDepot').value;
+      const planterId = document.getElementById('treePlanterId').value.trim();
+      const lat = document.getElementById('treeLat').value.trim();
+      const lon = document.getElementById('treeLon').value.trim();
+      const girth = parseFloat(document.getElementById('treeGirth').value);
+      const age = parseInt(document.getElementById('treeAge').value);
+      const plantDate = document.getElementById('treePlantDate').value;
+      const coreHealth = document.getElementById('treeCoreHealth').value;
+
+      const state = getAppState();
+
+      // Check if serial already exists
+      if (state.trees.some(t => t.serial.toLowerCase() === serial.toLowerCase())) {
+        alert(`Tree Serial ${serial} is already cryptographically registered in the state store!`);
+        return;
+      }
+
+      const seed = `${serial}-${depot}-${lat}-${lon}-${planterId}-${Date.now()}`;
+      const blockHash = generatePseudoHash(seed);
+      const nowTime = new Date().toISOString().replace('T', ' ').substring(0, 19);
+
+      const newTree = {
+        serial,
+        depot,
+        planterId,
+        species: 'Santalum album Linn.',
+        lat,
+        lon,
+        girth,
+        age,
+        plantDate: plantDate || nowTime.substring(0, 10),
+        coreHealth,
+        status: 'STANDING & SECURED',
+        blockHash,
+        timestamp: nowTime
+      };
+
+      state.trees.unshift(newTree);
+      saveAppState(state);
+      renderTreesView();
+      populateDropdowns();
+
+      // Show certificate modal for newly minted tree
+      openCertificateModal({
+        title: 'KFD IMMUTABLE TREE REGISTRATION CERTIFICATE',
+        subtitle: 'Institute of Wood Science & Technology (IWST) Forestry Stamp',
+        serial: newTree.serial,
+        hash: newTree.blockHash,
+        details: [
+          { label: 'Species', value: newTree.species },
+          { label: 'Depot Custody', value: newTree.depot },
+          { label: 'GPS Coordinates', value: `${newTree.lat}° N, ${newTree.lon}° E` },
+          { label: 'Girth / Age', value: `${newTree.girth} cm / ${newTree.age} Years` },
+          { label: 'Heartwood Core', value: newTree.coreHealth },
+          { label: 'Authorizing Guard', value: newTree.planterId },
+          { label: 'Cryptographic Status', value: 'LOCKED & IMMUTABLE' }
+        ]
+      });
+
+      // Reset Form
+      generateRandomTreeSerial();
+    }
+
+    function renderTreesView() {
+      const state = getAppState();
+      const tableBody = document.getElementById('treeTableBody');
+      const countEl = document.getElementById('registeredTreesCount');
+      if (countEl) countEl.innerText = `${state.trees.length} Active Records`;
+
+      if (!tableBody) return;
+
+      if (state.trees.length === 0) {
+        tableBody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-stone-400">No trees registered yet. Use the form to mint a new tree block.</td></tr>`;
+        return;
+      }
+
+      tableBody.innerHTML = state.trees.map(tree => {
+        const isHarvested = tree.status.includes('HARVESTED');
+        const badgeColor = isHarvested 
+          ? 'bg-amber-100 text-amber-900 border-amber-300' 
+          : 'bg-emerald-100 text-emerald-900 border-emerald-300';
+
+        return `
+          <tr class="hover:bg-stone-50 transition border-b border-stone-100">
+            <td class="py-2.5 px-3">
+              <span class="font-bold font-mono text-stone-900 block">${tree.serial}</span>
+              <span class="font-mono text-[10px] text-stone-500 truncate max-w-[140px] block" title="${tree.blockHash}">${tree.blockHash.substring(0, 14)}...</span>
+            </td>
+            <td class="py-2.5 px-3">
+              <span class="font-medium text-stone-800 block truncate max-w-[170px]">${tree.depot}</span>
+              <span class="font-mono text-[10px] text-emerald-700 flex items-center gap-1">
+                <i class="fa-solid fa-location-dot text-[8px]"></i> ${tree.lat}, ${tree.lon}
+              </span>
+            </td>
+            <td class="py-2.5 px-3">
+              <span class="text-stone-800 font-mono">${tree.girth} cm</span>
+              <span class="text-[10px] text-stone-500 block">${tree.age} yrs</span>
+            </td>
+            <td class="py-2.5 px-3">
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full border ${badgeColor} font-semibold inline-block whitespace-nowrap">
+                ${tree.status}
+              </span>
+            </td>
+            <td class="py-2.5 px-3 text-right">
+              <button onclick="viewTreeCertificate('${tree.serial}')" class="text-xs text-forest-700 hover:text-forest-900 font-semibold px-2 py-1 rounded hover:bg-forest-50 transition">
+                <i class="fa-solid fa-certificate mr-1"></i>Cert
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function viewTreeCertificate(serial) {
+      const state = getAppState();
+      const tree = state.trees.find(t => t.serial === serial);
+      if (!tree) return;
+
+      openCertificateModal({
+        title: 'KFD IMMUTABLE TREE REGISTRATION CERTIFICATE',
+        subtitle: 'Institute of Wood Science & Technology (IWST) Forestry Stamp',
+        serial: tree.serial,
+        hash: tree.blockHash,
+        details: [
+          { label: 'Botanical Species', value: tree.species },
+          { label: 'Depot Custody', value: tree.depot },
+          { label: 'GPS WGS84 Coords', value: `${tree.lat}° N, ${tree.lon}° E` },
+          { label: 'Girth / Age', value: `${tree.girth} cm / ${tree.age} Years` },
+          { label: 'Heartwood Core', value: tree.coreHealth },
+          { label: 'Authorizing Officer', value: tree.planterId },
+          { label: 'Current State', value: tree.status }
+        ]
+      });
+    }
+
+    // ===============================================================
+    // TAB 2: LOG PARTITIONING CONTROLLER
+    // ===============================================================
+    function onParentTreeSelected() {
+      const select = document.getElementById('logParentTree');
+      const infoBox = document.getElementById('parentTreeInfoBox');
+      if (!select || !infoBox) return;
+
+      const state = getAppState();
+      const tree = state.trees.find(t => t.serial === select.value);
+      if (tree) {
+        infoBox.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span><strong>Depot:</strong> ${tree.depot}</span>
+            <span class="font-mono text-emerald-700 font-bold">${tree.lat}, ${tree.lon}</span>
+          </div>
+          <div class="text-[10px] text-stone-500 mt-0.5">
+            Girth: ${tree.girth}cm • Age: ${tree.age}y • Core: ${tree.coreHealth}
+          </div>
+        `;
+      }
+    }
+
+    function generateNextLogSerial() {
+      const parent = document.getElementById('logParentTree').value;
+      const state = getAppState();
+      const childCount = state.logs.filter(l => l.parentTree === parent).length;
+      const letter = String.fromCharCode(65 + childCount); // A, B, C...
+      const cleanParent = parent.replace('TREE-', '');
+      document.getElementById('logSerial').value = `${cleanParent}-LOG-${letter}`;
+    }
+
+    function autoFillPartitionSample() {
+      const state = getAppState();
+      if (state.trees.length > 0) {
+        document.getElementById('logParentTree').value = state.trees[0].serial;
+        onParentTreeSelected();
+      }
+      generateNextLogSerial();
+      document.getElementById('logClassification').value = 'Class-A Heartwood Billet (Prime Distillation)';
+      document.getElementById('logLength').value = 1.45;
+      document.getElementById('logGirth').value = 42.0;
+      document.getElementById('logWeight').value = 48.5;
+    }
+
+    function handleLogSubmit(e) {
+      e.preventDefault();
+      const parentTree = document.getElementById('logParentTree').value;
+      const serial = document.getElementById('logSerial').value.trim();
+      const classification = document.getElementById('logClassification').value;
+      const length = parseFloat(document.getElementById('logLength').value);
+      const girth = parseFloat(document.getElementById('logGirth').value);
+      const weight = parseFloat(document.getElementById('logWeight').value);
+      const sawmillId = document.getElementById('logSawmillId').value.trim();
+      const rfidTag = document.getElementById('logRfidTag').value.trim();
+
+      const state = getAppState();
+
+      if (state.logs.some(l => l.serial.toLowerCase() === serial.toLowerCase())) {
+        alert(`Log Partition ${serial} already exists!`);
+        return;
+      }
+
+      const seed = `${serial}-${parentTree}-${weight}-${classification}-${Date.now()}`;
+      const logHash = generatePseudoHash(seed);
+      const nowTime = new Date().toISOString().replace('T', ' ').substring(0, 19);
+
+      const newLog = {
+        serial,
+        parentTree,
+        classification,
+        length,
+        girth,
+        weight,
+        sawmillId,
+        rfidTag,
+        status: 'IN DEPOT - FORM IV READY',
+        logHash,
+        timestamp: nowTime
+      };
+
+      // Real-time automatic parent tree transition
+      const pTreeIndex = state.trees.findIndex(t => t.serial === parentTree);
+      if (pTreeIndex !== -1) {
+        state.trees[pTreeIndex].status = 'HARVESTED & PARTITIONED';
+      }
+
+      state.logs.unshift(newLog);
+      saveAppState(state);
+      renderTreesView();
+      renderLogsView();
+      populateDropdowns();
+
+      // Show log passport
+      openCertificateModal({
+        title: 'KSHDC DEPOT LOG PARTITION PASSPORT',
+        subtitle: 'Karnataka Forest Depot Manual Cl. 4 Certification',
+        serial: newLog.serial,
+        hash: newLog.logHash,
+        details: [
+          { label: 'Parent Tree Tag', value: newLog.parentTree },
+          { label: 'Classification', value: newLog.classification },
+          { label: 'Weight & Dimensions', value: `${newLog.weight} kg (Length: ${newLog.length}m, Girth: ${newLog.girth}cm)` },
+          { label: 'Sawmill Operator ID', value: newLog.sawmillId },
+          { label: 'RFID E-Seal Tag', value: newLog.rfidTag },
+          { label: 'Parent Tree Rule', value: 'Updated to HARVESTED & PARTITIONED' }
+        ]
+      });
+
+      // Clear input
+      document.getElementById('logSerial').value = '';
+    }
+
+    function renderLogsView() {
+      const state = getAppState();
+      const tableBody = document.getElementById('logTableBody');
+      const countEl = document.getElementById('registeredLogsCount');
+      if (countEl) countEl.innerText = `${state.logs.length} Logs`;
+
+      if (!tableBody) return;
+
+      if (state.logs.length === 0) {
+        tableBody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-stone-400">No logs partitioned yet. Partition a parent tree on the left.</td></tr>`;
+        return;
+      }
+
+      tableBody.innerHTML = state.logs.map(log => {
+        return `
+          <tr class="hover:bg-stone-50 transition border-b border-stone-100">
+            <td class="py-2.5 px-3">
+              <span class="font-bold font-mono text-stone-900 block">${log.serial}</span>
+              <span class="font-mono text-[10px] text-amber-700 block">${log.rfidTag}</span>
+            </td>
+            <td class="py-2.5 px-3">
+              <span class="font-mono text-stone-800 text-[11px] block">${log.parentTree}</span>
+            </td>
+            <td class="py-2.5 px-3">
+              <span class="font-bold font-mono text-stone-900">${log.weight} kg</span>
+              <span class="text-[10px] text-stone-500 block truncate max-w-[130px]">${log.classification.split('(')[0]}</span>
+            </td>
+            <td class="py-2.5 px-3">
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200 font-semibold inline-block">
+                ${log.status}
+              </span>
+            </td>
+            <td class="py-2.5 px-3 text-right">
+              <button onclick="dispatchLogToConsignment('${log.serial}')" class="text-xs bg-sky-50 text-sky-700 hover:bg-sky-100 font-semibold px-2 py-1 rounded border border-sky-300 transition">
+                <i class="fa-solid fa-truck-fast mr-1"></i>Transit
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function dispatchLogToConsignment(logSerial) {
+      switchTab('tab-transit');
+      openNewConsignmentModal();
+      const select = document.getElementById('modalConsignmentLogSelect');
+      if (select) select.value = logSerial;
+    }
+
+    // ===============================================================
+    // TAB 3: LOGISTICS & TRANSIT ENGINE (FORM IV)
+    // ===============================================================
+    let activeSelectedTrackingId = 'TRK-KSDL-2026-89201';
+
+    function loadSampleTracking(trackingId) {
+      activeSelectedTrackingId = trackingId;
+      const input = document.getElementById('trackingQueryInput');
+      if (input) input.value = trackingId;
+      renderConsignmentView();
+    }
+
+    function executeConsignmentSearch() {
+      const input = document.getElementById('trackingQueryInput');
+      if (!input || !input.value.trim()) return;
+      activeSelectedTrackingId = input.value.trim();
+      renderConsignmentView();
+    }
+
+    function renderConsignmentView() {
+      const container = document.getElementById('activeConsignmentCard');
+      if (!container) return;
+
+      const state = getAppState();
+      const consignment = state.consignments.find(c => c.trackingId.toLowerCase() === activeSelectedTrackingId.toLowerCase());
+
+      if (!consignment) {
+        container.innerHTML = `
+          <div class="text-center py-10 space-y-3">
+            <i class="fa-solid fa-box-open text-4xl text-stone-300"></i>
+            <h3 class="text-base font-bold text-stone-800">Consignment Not Found: ${activeSelectedTrackingId}</h3>
+            <p class="text-xs text-stone-500 max-w-sm mx-auto">Try one of the quick samples above, or check your consignment tracking serial.</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Render Checkpoints Interactive Progress Stepper
+      const stepsHtml = consignment.checkpoints.map((cp, idx) => {
+        const isDone = cp.status === 'Completed';
+        const isCurrent = (idx + 1) === consignment.currentStage;
+        
+        let circleBg = 'bg-stone-200 text-stone-600 border-stone-300';
+        let barColor = 'bg-stone-200';
+
+        if (isDone) {
+          circleBg = 'bg-emerald-600 text-white border-emerald-500 shadow-md';
+          barColor = 'bg-emerald-500';
+        } else if (isCurrent) {
+          circleBg = 'bg-sky-600 text-white border-sky-400 animate-pulse shadow-md';
+        }
+
+        return `
+          <div class="flex-1 relative pb-6 sm:pb-0">
+            <!-- Connecting Line -->
+            ${idx < 3 ? `
+              <div class="hidden sm:block absolute top-4 left-1/2 w-full h-1 ${isDone ? 'bg-emerald-500' : 'bg-stone-200'} -z-0"></div>
+            ` : ''}
+
+            <div class="flex sm:flex-col items-start sm:items-center relative z-10 gap-3 sm:gap-2">
+              <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold font-mono text-xs border-2 ${circleBg}">
+                ${isDone ? '<i class="fa-solid fa-check text-[10px]"></i>' : (idx + 1)}
+              </div>
+              <div class="sm:text-center text-left">
+                <span class="font-bold text-xs text-stone-900 block">${cp.title}</span>
+                <span class="text-[10px] text-stone-500 block truncate max-w-[140px]">${cp.location}</span>
+                <span class="text-[10px] font-mono text-emerald-700 font-semibold block mt-0.5">${cp.timestamp}</span>
+              </div>
+            </div>
+            <div class="mt-2 text-[11px] text-stone-600 bg-stone-50 p-2 rounded-lg border border-stone-200 sm:text-center text-left">
+              ${cp.details}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <!-- Top Info Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-stone-200">
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="text-xs bg-sky-100 text-sky-800 font-mono font-bold px-2 py-0.5 rounded">FORM IV PASS ACTIVE</span>
+              <span class="text-xs font-mono text-stone-500">DFO Permit: ${consignment.dfoOfficer}</span>
+            </div>
+            <h2 class="text-lg font-black text-stone-900 font-mono mt-1">${consignment.trackingId}</h2>
+            <p class="text-xs text-stone-600 flex items-center gap-2 mt-0.5">
+              <span><strong>Log Billet:</strong> ${consignment.logSerial}</span>
+              <span>•</span>
+              <span><strong>Vehicle:</strong> ${consignment.vehicleNo}</span>
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="viewFormIVPassModal('${consignment.trackingId}')" class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg text-xs font-semibold shadow-sm transition">
+              <i class="fa-solid fa-file-contract mr-1"></i> View Form IV Pass
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Real-time Checkpoints Stepper -->
+        <div class="pt-2">
+          <h3 class="text-xs font-bold text-stone-700 uppercase tracking-wider mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-route text-sky-600"></i> Chain-of-Custody Transit Timeline (4 Checkpoints)
+          </h3>
+          <div class="flex flex-col sm:flex-row justify-between gap-4">
+            ${stepsHtml}
+          </div>
+        </div>
+
+        <!-- Immutable Hash Bar -->
+        <div class="p-3 bg-stone-50 border border-stone-200 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+          <div>
+            <span class="text-[10px] text-stone-500 uppercase font-mono block">Immutable Form IV Permit Hash (SHA-256)</span>
+            <span class="font-mono text-emerald-800 font-bold break-all text-[11px]">${consignment.passHash}</span>
+          </div>
+          <span class="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-1 rounded font-mono font-bold whitespace-nowrap self-start sm:self-auto">
+            CRYPTOGRAPHICALLY SECURED
+          </span>
+        </div>
+      `;
+    }
+
+    function handleCheckpointAdvance(e) {
+      e.preventDefault();
+      const trackingId = document.getElementById('checkpointConsignmentSelect').value;
+      const targetStage = parseInt(document.getElementById('checkpointStageSelect').value);
+      const locationName = document.getElementById('checkpointLocationName').value.trim();
+
+      const state = getAppState();
+      const consignment = state.consignments.find(c => c.trackingId === trackingId);
+      if (!consignment) return;
+
+      const checkpoint = consignment.checkpoints[targetStage - 1];
+      if (checkpoint) {
+        checkpoint.status = 'Completed';
+        checkpoint.location = locationName;
+        checkpoint.timestamp = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST';
+        checkpoint.guard = 'INSPECT-ENFORCE-KFD-VERIFIED';
+        checkpoint.details = `Tamper-evident seal verified intact at ${locationName}. GPS barrier clearance granted.`;
+      }
+
+      consignment.currentStage = Math.max(consignment.currentStage, targetStage);
+
+      // If finished stage 4, update log status
+      if (targetStage === 4) {
+        const log = state.logs.find(l => l.serial === consignment.logSerial);
+        if (log) log.status = 'IN KSDL FACTORY INTAKE';
+      }
+
+      saveAppState(state);
+      activeSelectedTrackingId = trackingId;
+      renderConsignmentView();
+      renderLogsView();
+
+      alert(`Checkpoint ${targetStage} successfully stamped and signed for Consignment ${trackingId}!`);
+    }
+
+    function openNewConsignmentModal() {
+      const modal = document.getElementById('newConsignmentModal');
+      const select = document.getElementById('modalConsignmentLogSelect');
+      const state = getAppState();
+
+      if (select) {
+        select.innerHTML = state.logs.map(log => `
+          <option value="${log.serial}">${log.serial} (${log.weight} kg - ${log.classification.split('(')[0]})</option>
+        `).join('');
+      }
+
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeNewConsignmentModal() {
+      const modal = document.getElementById('newConsignmentModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function handleNewConsignmentSubmit(e) {
+      e.preventDefault();
+      const logSerial = document.getElementById('modalConsignmentLogSelect').value;
+      const carrier = document.getElementById('modalCarrierSelect').value;
+      const origin = document.getElementById('modalOriginDepot').value;
+      const destination = document.getElementById('modalDestFacility').value;
+      const dfoOfficer = document.getElementById('modalDfoOfficer').value;
+
+      const state = getAppState();
+      const randomNum = Math.floor(10000 + Math.random() * 90000);
+      const trackingId = `TRK-KSDL-2026-${randomNum}`;
+      const passHash = generatePseudoHash(`${trackingId}-${logSerial}-${origin}-${Date.now()}`);
+
+      const newConsignment = {
+        trackingId,
+        logSerial,
+        carrier,
+        origin,
+        destination,
+        dfoOfficer,
+        passHash,
+        currentStage: 1,
+        vehicleNo: 'KA-09-EA-9912 (Armed Escort)',
+        checkpoints: [
+          {
+            stage: 1,
+            title: 'Depot Handover & Weigh-in',
+            location: origin,
+            timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST',
+            guard: 'KFD-OFFICER-MY-4421',
+            status: 'Completed',
+            details: 'Net Mass weighed and sealed with RFID e-seal bolt.'
+          },
+          {
+            stage: 2,
+            title: 'Form IV Transit Pass Issued',
+            location: 'Divisional Forest Office, Mysuru',
+            timestamp: 'Pending DFO Sign-off',
+            guard: dfoOfficer,
+            status: 'In Progress',
+            details: 'Transit barcode awaiting interstate gate clearance.'
+          },
+          {
+            stage: 3,
+            title: 'Highway Checkpost Inbound',
+            location: 'Gundlupet Interstate Border Post',
+            timestamp: 'Pending Outpost Check',
+            guard: 'Pending',
+            status: 'Pending',
+            details: 'Scheduled highway checkpost weighing.'
+          },
+          {
+            stage: 4,
+            title: 'KSDL Factory Intake & Custody',
+            location: destination,
+            timestamp: 'Pending Reception',
+            guard: 'Pending',
+            status: 'Pending',
+            details: 'Factory secure intake vault.'
+          }
+        ]
+      };
+
+      state.consignments.unshift(newConsignment);
+      saveAppState(state);
+      closeNewConsignmentModal();
+      populateDropdowns();
+
+      activeSelectedTrackingId = trackingId;
+      renderConsignmentView();
+
+      alert(`Consignment ${trackingId} successfully issued with Form IV Transit Pass!`);
+    }
+
+    function viewFormIVPassModal(trackingId) {
+      const state = getAppState();
+      const consignment = state.consignments.find(c => c.trackingId === trackingId);
+      if (!consignment) return;
+
+      openCertificateModal({
+        title: 'GOVERNMENT OF KARNATAKA • FORM IV TRANSIT PASS',
+        subtitle: 'Karnataka Forest Rules 1969 • Sandalwood Movement Permit',
+        serial: consignment.trackingId,
+        hash: consignment.passHash,
+        details: [
+          { label: 'Authorized Carrier', value: consignment.carrier },
+          { label: 'Log Billet Cargo', value: consignment.logSerial },
+          { label: 'Origin Sandalwood Depot', value: consignment.origin },
+          { label: 'Destination Processing Unit', value: consignment.destination },
+          { label: 'Armed Escort Vehicle', value: consignment.vehicleNo },
+          { label: 'DFO Digital Signature', value: consignment.dfoOfficer },
+          { label: 'Current Progress', value: `Stage ${consignment.currentStage} of 4 Cleared` }
+        ]
+      });
+    }
+
+    // ===============================================================
+    // TAB 4: KSDL GC-MS CHEMICAL PURITY & MASS BALANCE
+    // ===============================================================
+    function updateSantalolCalculation() {
+      const alpha = parseFloat(document.getElementById('alphaSantalol').value) || 0;
+      const beta = parseFloat(document.getElementById('betaSantalol').value) || 0;
+      const total = (alpha + beta).toFixed(1);
+
+      const totalEl = document.getElementById('totalSantalolText');
+      const badgeEl = document.getElementById('purityBadge');
+      const cardEl = document.getElementById('santalolStatusCard');
+      const pathEl = document.getElementById('chromatogramPath');
+      const peaksLabel = document.getElementById('chromatogramPeaksText');
+
+      if (totalEl) totalEl.innerText = `${total}%`;
+      if (peaksLabel) peaksLabel.innerText = `Peaks: α @ ${(alpha*0.23).toFixed(1)}m | β @ ${(beta*0.52).toFixed(1)}m`;
+
+      if (total >= 90.0) {
+        // Genuine GI Grade
+        if (badgeEl) {
+          badgeEl.innerText = 'GENUINE GI GRADE';
+          badgeEl.className = 'text-[10px] bg-emerald-600 text-white font-mono px-2 py-0.5 rounded uppercase font-bold';
+        }
+        if (cardEl) {
+          cardEl.className = 'p-3.5 rounded-xl border flex items-center justify-between transition-colors bg-emerald-50 border-emerald-300 text-emerald-900';
+        }
+        if (pathEl) {
+          pathEl.setAttribute('stroke', '#10b981');
+          pathEl.setAttribute('d', 'M 10 80 Q 50 80, 80 78 T 120 75 Q 140 12, 155 75 Q 170 80, 185 76 Q 200 22, 215 76 T 260 79 T 390 80');
+        }
+      } else {
+        // Adulterated Alert
+        if (badgeEl) {
+          badgeEl.innerText = 'ADULTERATED / SUB-STANDARD';
+          badgeEl.className = 'text-[10px] bg-rose-600 text-white font-mono px-2 py-0.5 rounded uppercase font-bold';
+        }
+        if (cardEl) {
+          cardEl.className = 'p-3.5 rounded-xl border flex items-center justify-between transition-colors bg-rose-50 border-rose-300 text-rose-900';
+        }
+        if (pathEl) {
+          pathEl.setAttribute('stroke', '#ef4444');
+          pathEl.setAttribute('d', 'M 10 80 Q 50 80, 80 78 T 120 75 Q 140 45, 155 75 Q 170 80, 185 76 Q 200 55, 215 76 T 260 79 T 390 80');
+        }
+      }
+    }
+
+    function calculateMassBalance() {
+      const woodWeight = parseFloat(document.getElementById('massInputLogWeight').value) || 0;
+      const oilVolume = parseFloat(document.getElementById('massOutputOil').value) || 0;
+
+      const yieldPercent = woodWeight > 0 ? ((oilVolume / woodWeight) * 100).toFixed(2) : 0;
+      const percentEl = document.getElementById('massBalanceYieldPercent');
+      const barEl = document.getElementById('massBalanceYieldBar');
+      const boxEl = document.getElementById('massBalanceResultBox');
+      const msgEl = document.getElementById('massBalanceMessage');
+
+      if (percentEl) percentEl.innerText = `${yieldPercent}% Yield`;
+
+      // Biological threshold: 2.5% to 3.2%
+      if (yieldPercent > 3.5) {
+        // FRAUD BREACH!
+        if (boxEl) boxEl.className = 'p-4 rounded-xl border bg-rose-50 border-rose-300 text-rose-950 transition-colors';
+        if (barEl) {
+          barEl.className = 'bg-rose-500 h-2 rounded-full transition-all duration-300';
+          barEl.style.width = '100%';
+        }
+        if (msgEl) {
+          msgEl.innerHTML = `
+            <i class="fa-solid fa-triangle-exclamation text-rose-600 mr-1"></i>
+            <strong>MASS BALANCE BREACH:</strong> ${yieldPercent}% yield exceeds maximum physical biological extraction threshold (max 3.2% for <em>Santalum album</em>). Synthetic carrier oil expansion fraud detected!
+          `;
+        }
+      } else {
+        // Normal compliant yield
+        if (boxEl) boxEl.className = 'p-4 rounded-xl border bg-emerald-50 border-emerald-300 text-emerald-950 transition-colors';
+        if (barEl) {
+          barEl.className = 'bg-emerald-500 h-2 rounded-full transition-all duration-300';
+          barEl.style.width = `${Math.min(100, (yieldPercent / 3.5) * 100)}%`;
+        }
+        if (msgEl) {
+          msgEl.innerHTML = `
+            <i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>
+            <strong>Mass Balance Compliant:</strong> ${oilVolume} L oil from ${woodWeight} kg heartwood conforms to certified physical extraction ratios.
+          `;
+        }
+      }
+    }
+
+    function autoSeedPureLabSample() {
+      document.getElementById('alphaSantalol').value = 62.1;
+      document.getElementById('betaSantalol').value = 30.3;
+      updateSantalolCalculation();
+      document.getElementById('massInputLogWeight').value = 50.0;
+      document.getElementById('massOutputOil').value = 1.35;
+      calculateMassBalance();
+    }
+
+    function handleGcmsSubmit(e) {
+      e.preventDefault();
+      const parentLog = document.getElementById('gcmsLogSelect').value;
+      const alpha = parseFloat(document.getElementById('alphaSantalol').value);
+      const beta = parseFloat(document.getElementById('betaSantalol').value);
+      const chemist = document.getElementById('chemistBadge').value.trim();
+      const spectrometer = document.getElementById('spectrometerId').value;
+
+      const total = +(alpha + beta).toFixed(1);
+      const isCompliant = total >= 90.0;
+
+      const state = getAppState();
+      const batchId = `KSDL-QC-2026-${Math.floor(100 + Math.random() * 900)}`;
+      const certHash = generatePseudoHash(`${batchId}-${parentLog}-${total}-${chemist}-${Date.now()}`);
+
+      const newBatch = {
+        batchId,
+        parentLog,
+        alphaSantalol: alpha,
+        betaSantalol: beta,
+        totalSantalol: total,
+        isCompliant,
+        certHash,
+        chemist,
+        spectrometer,
+        timestamp: new Date().toISOString().replace('T', ' ').substring(0, 19)
+      };
+
+      state.gcmsBatches.unshift(newBatch);
+      saveAppState(state);
+      renderGcmsTableView();
+
+      openCertificateModal({
+        title: 'KSDL GC-MS GAS CHROMATOGRAPHY CERTIFICATE',
+        subtitle: isCompliant ? '✓ Mysore Sandalwood GI Purity Benchmark Cleared' : '❌ ADULTERATED BATCH FLAGGED',
+        serial: newBatch.batchId,
+        hash: newBatch.certHash,
+        details: [
+          { label: 'Parent Billet Ingestion', value: newBatch.parentLog },
+          { label: 'α-Santalol Purity', value: `${newBatch.alphaSantalol}%` },
+          { label: 'β-Santalol Purity', value: `${newBatch.betaSantalol}%` },
+          { label: 'Total Santalol Index', value: `${newBatch.totalSantalol}% (${isCompliant ? 'PASS' : 'FAIL'})` },
+          { label: 'KSDL Quality Chemist', value: newBatch.chemist },
+          { label: 'Assay Spectrometer', value: newBatch.spectrometer }
+        ]
+      });
+    }
+
+    function handleMintDerivativeArtifacts() {
+      const type = document.getElementById('derivativeProductType').value;
+      const count = parseInt(document.getElementById('derivativeUnitCount').value) || 1;
+      const parentLog = document.getElementById('gcmsLogSelect').value;
+
+      const state = getAppState();
+      const randomPrefix = type.includes('Oil') ? 'KSDL-OIL' : (type.includes('Soap') ? 'KSDL-SOAP' : 'SN-MYS-ART');
+      const newBatchId = `${randomPrefix}-2026-${Math.floor(100 + Math.random() * 900)}`;
+
+      const newProduct = {
+        batchId: newBatchId,
+        name: `${type} (Batch of ${count})`,
+        type,
+        parentTree: 'SN-MYS-TREE-2026-001',
+        parentLog,
+        purity: '92.4% Santalol Index (GC-MS Verified)',
+        mfgDate: new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
+        unit: 'KSDL Production & Artisan Guild',
+        massStatus: 'Verified Botanical Allocation',
+        status: 'GENUINE',
+        certHash: generatePseudoHash(`${newBatchId}-${parentLog}-${Date.now()}`)
+      };
+
+      state.products.unshift(newProduct);
+      saveAppState(state);
+
+      alert(`Successfully minted ${count} units under Derivative Product Batch ${newBatchId} with cryptographic parent linkage!`);
+    }
+
+    function renderGcmsTableView() {
+      const state = getAppState();
+      const tableBody = document.getElementById('gcmsTableBody');
+      const countEl = document.getElementById('gcmsRecordsCount');
+      if (countEl) countEl.innerText = `${state.gcmsBatches.length} Certified Records`;
+
+      if (!tableBody) return;
+
+      tableBody.innerHTML = state.gcmsBatches.map(b => {
+        const badge = b.isCompliant 
+          ? '<span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold">GI PASS (≥90%)</span>'
+          : '<span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-100 text-rose-900 border border-rose-300 font-bold">ADULTERATED</span>';
+
+        return `
+          <tr class="hover:bg-stone-50 transition border-b border-stone-100">
+            <td class="py-2.5 px-3">
+              <span class="font-bold font-mono text-stone-900 block">${b.batchId}</span>
+              <span class="font-mono text-[10px] text-stone-500 truncate max-w-[120px] block" title="${b.certHash}">${b.certHash.substring(0, 14)}...</span>
+            </td>
+            <td class="py-2.5 px-3 font-mono text-stone-700">${b.parentLog}</td>
+            <td class="py-2.5 px-3 font-mono text-stone-800">${b.alphaSantalol}% / ${b.betaSantalol}%</td>
+            <td class="py-2.5 px-3 font-mono font-bold ${b.isCompliant ? 'text-emerald-700' : 'text-rose-700'}">${b.totalSantalol}%</td>
+            <td class="py-2.5 px-3">${badge}</td>
+            <td class="py-2.5 px-3 text-right">
+              <span class="font-mono text-[11px] text-stone-800 block">${b.chemist}</span>
+              <span class="text-[10px] text-stone-400 block">${b.timestamp.substring(0, 10)}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // ===============================================================
+    // TAB 5: ARTISANS OF MYSURU & KANNADA VOICE STORYTELLER
+    // ===============================================================
+    function toggleAudioPlayback() {
+      if (isAudioPlaying) {
+        stopAudioPlayback();
+      } else {
+        startAudioPlayback();
+      }
+    }
+
+    function startAudioPlayback() {
+      isAudioPlaying = true;
+      const playBtn = document.getElementById('audioPlayBtn');
+      const icon = document.getElementById('audioPlayIcon');
+      const text = document.getElementById('audioPlayText');
+      const statusLabel = document.getElementById('audioStatusLabel');
+
+      if (icon) icon.className = 'fa-solid fa-pause';
+      if (text) text.innerText = 'ನಿಲ್ಲಿಸಿ (Pause Story)';
+      if (statusLabel) statusLabel.innerText = 'ಧ್ವನಿ ಪ್ರಸಾರವಾಗುತ್ತಿದೆ • Spoken Audio Active';
+
+      // Wave animation
+      const waveBars = document.querySelectorAll('.wave-bar');
+      audioPlaybackTimer = setInterval(() => {
+        waveBars.forEach(bar => {
+          const randHeight = Math.floor(Math.random() * 24 + 6);
+          bar.style.height = `${randHeight}px`;
+        });
+      }, 150);
+
+      // Web Speech API execution if available in browser
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const kannadaText = "ಈ ಕೆತ್ತನೆಯನ್ನು ಮೈಸೂರಿನ ಉತ್ತಮ ಗಂಧದ ಮರದಿಂದ ಕೈಯಿಂದ ಸಿದ್ಧಪಡಿಸಲಾಗಿದೆ. ಮೂರು ವಾರಗಳ ಕಾಲ ಶಿಲ್ಪಿ ಬಸವಣ್ಣನವರು ಇದನ್ನು ಪ್ರೀತಿಯಿಂದ ಕೆತ್ತಿದ್ದಾರೆ. ಪ್ರತಿಯೊಂದು ರೇಖೆಯಲ್ಲೂ ಮೈಸೂರು ಗಂಧದ ನೈಜ ಪರಿಮಳ ಮತ್ತು ಪರಂಪರೆ ಅಡಗಿದೆ.";
+        const utter = new SpeechSynthesisUtterance(kannadaText);
+        utter.lang = 'kn-IN';
+        utter.rate = 0.9;
+        utter.onend = () => stopAudioPlayback();
+        utter.onerror = () => {
+          // If Kannada TTS voice is not installed on OS, fallback after 12s
+          setTimeout(stopAudioPlayback, 12000);
+        };
+        window.speechSynthesis.speak(utter);
+      } else {
+        setTimeout(stopAudioPlayback, 10000);
+      }
+    }
+
+    function stopAudioPlayback() {
+      isAudioPlaying = false;
+      const icon = document.getElementById('audioPlayIcon');
+      const text = document.getElementById('audioPlayText');
+      const statusLabel = document.getElementById('audioStatusLabel');
+
+      if (icon) icon.className = 'fa-solid fa-play';
+      if (text) text.innerText = 'ಪ್ಲೇ ಮಾಡಿ (Listen in Kannada)';
+      if (statusLabel) statusLabel.innerText = 'Ready to Play';
+
+      if (audioPlaybackTimer) clearInterval(audioPlaybackTimer);
+      document.querySelectorAll('.wave-bar').forEach(bar => bar.style.height = '6px');
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function speakInEnglish() {
+      stopAudioPlayback();
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const englishText = "Hand-carved from genuine Mysuru heartwood over three weeks by Master Artisan Basavanna. Every contour preserves the sacred aroma and century-old royal heritage of Mysore Sandalwood.";
+        const utter = new SpeechSynthesisUtterance(englishText);
+        utter.lang = 'en-US';
+        utter.rate = 0.95;
+        window.speechSynthesis.speak(utter);
+        alert('Playing English verified narration...');
+      }
+    }
+
+    function inspectProductInScanner(batchId) {
+      switchTab('tab-scanner');
+      renderGenuineDossier(batchId);
+    }
+
+    // ===============================================================
+    // TAB 6: CONSUMER & INSPECTOR LIVE SCANNER
+    // ===============================================================
+    function toggleWebcamScanner() {
+      if (isWebcamRunning) {
+        stopWebcamScanner();
+      } else {
+        startWebcamScanner();
+      }
+    }
+
+    function startWebcamScanner() {
+      const btn = document.getElementById('toggleCamBtn');
+      const simFrame = document.getElementById('simulatedCamFrame');
+      const statusText = document.getElementById('scannerStatusText');
+
+      try {
+        if (!window.Html5Qrcode) {
+          alert('Optical scanner library loading... Please use the demo trigger buttons.');
+          return;
+        }
+
+        html5QrScannerInstance = new Html5Qrcode('qrReaderContainer');
+        const config = { fps: 10, qrbox: { width: 220, height: 220 } };
+
+        html5QrScannerInstance.start(
+          { facingMode: 'environment' },
+          config,
+          (decodedText) => {
+            // Success QR Scan
+            handleScannedQrPayload(decodedText);
+          },
+          (errorMessage) => {
+            // Ignore frame-by-frame parse errors
+          }
+        ).then(() => {
+          isWebcamRunning = true;
+          if (btn) btn.innerHTML = '<i class="fa-solid fa-stop mr-1"></i> Stop Camera';
+          if (simFrame) simFrame.classList.add('hidden');
+          if (statusText) statusText.innerText = 'Live Camera Stream Active';
+        }).catch(err => {
+          console.warn('Webcam permission denied or unsupported:', err);
+          alert('Camera stream unavailable or permission denied. The animated simulation viewfinder is active! You can test instantly with the Demo Trigger buttons.');
+        });
+      } catch (err) {
+        console.error('Error starting Html5Qrcode:', err);
+      }
+    }
+
+    function stopWebcamScanner() {
+      if (html5QrScannerInstance) {
+        html5QrScannerInstance.stop().then(() => {
+          html5QrScannerInstance.clear();
+          isWebcamRunning = false;
+          const btn = document.getElementById('toggleCamBtn');
+          const simFrame = document.getElementById('simulatedCamFrame');
+          const statusText = document.getElementById('scannerStatusText');
+
+          if (btn) btn.innerHTML = '<i class="fa-solid fa-video mr-1"></i> Start Camera';
+          if (simFrame) simFrame.classList.remove('hidden');
+          if (statusText) statusText.innerText = 'Optical Detector Active';
+        }).catch(err => console.error(err));
+      }
+    }
+
+    function handleScannedQrPayload(payload) {
+      if (payload.includes('CLONE') || payload.includes('FAIL')) {
+        renderFraudAlertDossier('SN-MYS-CLONE-FAIL');
+      } else {
+        renderGenuineDossier('SN-MYS-2026-X89');
+      }
+    }
+
+    function executeManualScan() {
+      const input = document.getElementById('manualScanInput');
+      if (!input || !input.value.trim()) return;
+      const val = input.value.trim().toUpperCase();
+
+      if (val.includes('CLONE') || val.includes('FAIL')) {
+        renderFraudAlertDossier(val);
+      } else {
+        renderGenuineDossier(val);
+      }
+    }
+
+    function triggerDemoGenuineScan() {
+      // Pleasant chime sound simulation via Web Audio API
+      playChime(true);
+      renderGenuineDossier('SN-MYS-2026-X89');
+    }
+
+    function triggerDemoFraudScan() {
+      // Alert buzz sound simulation via Web Audio API
+      playChime(false);
+      renderFraudAlertDossier('SN-MYS-CLONE-FAIL');
+    }
+
+    function playChime(isSuccess) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (isSuccess) {
+          osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
+          osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.15); // A5
+          gain.gain.setValueAtTime(0.2, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.3);
+        } else {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(180, ctx.currentTime);
+          gain.gain.setValueAtTime(0.3, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.4);
+        }
+      } catch (e) {
+        // AudioContext disabled by browser autoplay policy
+      }
+    }
+
+    // Render Case A: Emerald Green Genuine Product Dossier
+    function renderGenuineDossier(batchId) {
+      const container = document.getElementById('scanResultContainer');
+      if (!container) return;
+
+      const nowIST = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST';
+
+      container.innerHTML = `
+        <div class="bg-emerald-50/90 rounded-2xl shadow-md border-2 border-emerald-400 p-6 space-y-5 animate-fade-in text-xs text-stone-800">
+          
+          <!-- Banner -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-emerald-200">
+            <div class="flex items-center space-x-3">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-2xl font-black shadow-lg">
+                <i class="fa-solid fa-check"></i>
+              </div>
+              <div>
+                <span class="text-[10px] bg-emerald-600 text-white font-mono font-bold px-2 py-0.5 rounded uppercase">
+                  ✓ GENUINE &amp; TRACEABLE
+                </span>
+                <h3 class="text-base font-bold text-emerald-950 mt-0.5">Mysore Sandal Carved Elephant</h3>
+                <p class="text-[11px] text-emerald-800 font-mono">Batch ID: ${batchId}</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="text-[10px] text-stone-500 block">Verified Live At</span>
+              <span class="font-mono text-[11px] font-bold text-emerald-950">${nowIST}</span>
+            </div>
+          </div>
+
+          <!-- Product Specifications Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="bg-white/80 p-3 rounded-xl border border-emerald-200">
+              <span class="text-[10px] text-stone-500 block">Parent Tree / Log</span>
+              <span class="font-mono font-bold text-stone-900">SN-MYS-TREE-2026-001</span>
+              <span class="text-[9px] text-emerald-700 block mt-0.5">Aranya Bhavan Depot, Mysuru</span>
+            </div>
+            <div class="bg-white/80 p-3 rounded-xl border border-emerald-200">
+              <span class="text-[10px] text-stone-500 block">Chemical Purity (GC-MS)</span>
+              <span class="font-mono font-bold text-emerald-700 text-sm">92.4% Santalol Index</span>
+              <span class="text-[9px] text-emerald-700 block mt-0.5">GI Benchmark Cleared (&ge;90%)</span>
+            </div>
+            <div class="bg-white/80 p-3 rounded-xl border border-emerald-200">
+              <span class="text-[10px] text-stone-500 block">Mass Balance Status</span>
+              <span class="font-mono font-bold text-emerald-800">Verified Allocation</span>
+              <span class="text-[9px] text-stone-600 block mt-0.5">1.5 kg / 50.0 kg Parent Log</span>
+            </div>
+            <div class="bg-white/80 p-3 rounded-xl border border-emerald-200">
+              <span class="text-[10px] text-stone-500 block">Production Unit</span>
+              <span class="font-medium text-stone-900">Mysuru Artisan Guild</span>
+              <span class="text-[9px] text-stone-600 block mt-0.5">Co-op #104 (Basavanna)</span>
+            </div>
+            <div class="bg-white/80 p-3 rounded-xl border border-emerald-200">
+              <span class="text-[10px] text-stone-500 block">Manufacturing Date</span>
+              <span class="font-mono font-bold text-stone-900">October 9, 2026</span>
+              <span class="text-[9px] text-stone-500 block mt-0.5">Vintage Reserve</span>
+            </div>
+            <div class="bg-white/80 p-3 rounded-xl border border-emerald-200">
+              <span class="text-[10px] text-stone-500 block">QR Velocity Scan Count</span>
+              <span class="font-mono font-bold text-emerald-700">1 Scan (First Query)</span>
+              <span class="text-[9px] text-emerald-600 block mt-0.5">No cloning detected</span>
+            </div>
+          </div>
+
+          <!-- Unbroken 5-Step Chain-of-Custody Lineage -->
+          <div class="bg-white rounded-xl p-4 border border-emerald-200 space-y-2">
+            <h4 class="text-xs font-bold text-emerald-950 uppercase tracking-wide flex items-center gap-1.5">
+              <i class="fa-solid fa-timeline text-emerald-600"></i> Authenticated Forest-To-Shelf Lineage Tree
+            </h4>
+            <div class="space-y-2 font-mono text-[11px] text-stone-700">
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-[10px] font-bold">1</span>
+                <span><strong>Living Tree Seed:</strong> Geo-tagged at 12.3051° N, 76.6554° E (Aranya Bhavan)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-[10px] font-bold">2</span>
+                <span><strong>Log Partition:</strong> 50.0 kg Class-A Heartwood Billet (Log SN-MYS-LOG-001-A)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-[10px] font-bold">3</span>
+                <span><strong>Transit Custody:</strong> India Post Speed Freight • Form IV Pass #7819</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-[10px] font-bold">4</span>
+                <span><strong>Laboratory Assay:</strong> KSDL GC-MS Lab Spectrometry (Total Santalol 92.4%)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-[10px] font-bold">5</span>
+                <span><strong>Final Sculpture:</strong> Hand-carved by Master Artisan Basavanna (Guild #104)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-[10px] font-mono text-emerald-800 font-bold">Cert Hash: 0x924a7b8c0d1e2f3a...</span>
+            <button onclick="downloadOfficialCertificate('SN-MYS-2026-X89')" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+              <i class="fa-solid fa-file-pdf"></i> Download Official Certificate
+            </button>
+          </div>
+
+        </div>
+      `;
+    }
+
+    // Render Case B: Crimson Red Fraud Alert Card
+    function renderFraudAlertDossier(batchId) {
+      const container = document.getElementById('scanResultContainer');
+      if (!container) return;
+
+      container.innerHTML = `
+        <div class="bg-rose-50/95 rounded-2xl shadow-xl border-2 border-rose-500 p-6 space-y-5 animate-bounce-short text-xs text-stone-900">
+          
+          <!-- Banner -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-rose-200">
+            <div class="flex items-center space-x-3">
+              <div class="w-12 h-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center text-2xl font-black shadow-lg">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+              </div>
+              <div>
+                <span class="text-[10px] bg-rose-600 text-white font-mono font-bold px-2 py-0.5 rounded uppercase">
+                  ❌ SUSPICIOUS: FRAUD ALERT
+                </span>
+                <h3 class="text-base font-bold text-rose-950 mt-0.5">Mysore Sandal Soap (Counterfeit Copy)</h3>
+                <p class="text-[11px] text-rose-800 font-mono">Flagged Batch: ${batchId}</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="text-[10px] bg-rose-200 text-rose-900 font-bold px-2 py-0.5 rounded">THREAT LEVEL: CRITICAL</span>
+            </div>
+          </div>
+
+          <!-- Reason & Attack Vector Breakdown -->
+          <div class="bg-white p-4 rounded-xl border border-rose-200 space-y-3">
+            <div>
+              <span class="font-bold text-rose-900 text-xs block mb-1">
+                <i class="fa-solid fa-bolt text-rose-600 mr-1"></i> Alert Reason: Tag-Velocity Anomaly Detected!
+              </span>
+              <p class="text-[11px] text-stone-700 leading-relaxed">
+                This exact QR payload has been scanned <strong>14 times across distant international cities (Bengaluru, London, Mumbai, Dubai) within 10 minutes</strong>. Physical transit between these coordinates is physically impossible. This proves label cloning and counterfeit repackaging.
+              </p>
+            </div>
+
+            <div class="pt-2 border-t border-stone-100 grid grid-cols-2 gap-2 text-[11px]">
+              <div>
+                <span class="text-stone-500 block">Chemical Laboratory Hash:</span>
+                <span class="font-mono text-rose-700 font-bold">MISSING / UNVERIFIED</span>
+              </div>
+              <div>
+                <span class="text-stone-500 block">GC-MS Santalol Index:</span>
+                <span class="font-mono text-rose-700 font-bold">&lt; 15% (Synthetic Adulteration)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Enforcement Action Logged -->
+          <div class="p-3.5 bg-rose-100/80 rounded-xl border border-rose-300 text-rose-950 text-[11px] space-y-1">
+            <span class="font-bold block flex items-center gap-1.5">
+              <i class="fa-solid fa-satellite-dish text-rose-700"></i> Automated Platform Enforcement Action Dispatched:
+            </span>
+            <p>
+              Warning dispatch transmitted to <strong>Karnataka Soaps &amp; Detergents Ltd (KSDL) Enforcement Division</strong> and <strong>Karnataka Forest Vigilance Cell</strong>. Product geo-location flagged for physical raid inspection.
+            </p>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex items-center justify-between pt-1">
+            <button onclick="reportVigilanceIncident('${batchId}')" class="bg-rose-700 hover:bg-rose-800 text-white px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-md">
+              <i class="fa-solid fa-shield-virus"></i> Dispatch Incident Dossier to KSDL Vigilance
+            </button>
+            <button onclick="renderGenuineDossier('SN-MYS-2026-X89')" class="text-stone-600 hover:text-stone-900 font-medium text-xs">
+              Back to Genuine
+            </button>
+          </div>
+
+        </div>
+      `;
+    }
+
+    function reportVigilanceIncident(batchId) {
+      alert(`Incident Report logged for ${batchId}. Case Dossier sent to KSDL Central Vigilance Command!`);
+    }
+
+    function downloadOfficialCertificate(batchId) {
+      openCertificateModal({
+        title: 'GOVERNMENT OF KARNATAKA • OFFICIAL PURITY & ORIGIN CERTIFICATE',
+        subtitle: 'KSDL & Karnataka Forest Dept GI Certification Cl. 12',
+        serial: batchId,
+        hash: '0x924a7b8c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a',
+        details: [
+          { label: 'Botanical Origin', value: 'Santalum album Linn. (Mysuru Reserve)' },
+          { label: 'Parent Tree Tag', value: 'SN-MYS-TREE-2026-001' },
+          { label: 'GC-MS Purity Ratio', value: '92.4% Santalol Index (Compliant)' },
+          { label: 'Mass Balance Constraint', value: 'Verified Physical Extraction' },
+          { label: 'Production Cooperative', value: 'Mysuru Artisan Guild (Co-op #104)' },
+          { label: 'Authorizing Signatory', value: 'KSDL Quality Controller & DFO Mysuru' }
+        ]
+      });
+    }
+
+    // ===============================================================
+    // GLOBAL SEARCH CONTROLLER
+    // ===============================================================
+    function executeGlobalSearch() {
+      const input = document.getElementById('globalSearchInput');
+      if (!input || !input.value.trim()) return;
+      const query = input.value.trim().toUpperCase();
+
+      const state = getAppState();
+      const matchedTrees = state.trees.filter(t => t.serial.toUpperCase().includes(query) || t.depot.toUpperCase().includes(query));
+      const matchedLogs = state.logs.filter(l => l.serial.toUpperCase().includes(query) || l.rfidTag.toUpperCase().includes(query));
+      const matchedConsignments = state.consignments.filter(c => c.trackingId.toUpperCase().includes(query) || c.logSerial.toUpperCase().includes(query));
+      const matchedProducts = state.products.filter(p => p.batchId.toUpperCase().includes(query) || p.name.toUpperCase().includes(query));
+
+      const totalMatches = matchedTrees.length + matchedLogs.length + matchedConsignments.length + matchedProducts.length;
+
+      const modal = document.getElementById('searchModal');
+      const container = document.getElementById('searchResultsContent');
+      if (!container || !modal) return;
+
+      if (totalMatches === 0) {
+        container.innerHTML = `
+          <div class="text-center py-6 space-y-2">
+            <i class="fa-solid fa-magnifying-glass text-stone-300 text-3xl"></i>
+            <p class="font-bold text-stone-700">No records found matching "${query}"</p>
+            <p class="text-stone-500 text-[11px]">Check serial numbers or try partial terms like 'MYS', 'TREE', or '89201'.</p>
+          </div>
+        `;
+      } else {
+        let html = `<p class="font-semibold text-stone-600 mb-2">Found ${totalMatches} record(s) across ledger:</p>`;
+
+        if (matchedTrees.length > 0) {
+          html += `<div class="space-y-1"><span class="font-bold text-forest-800 text-[11px]">🌳 Trees:</span>`;
+          matchedTrees.forEach(t => {
+            html += `
+              <div class="p-2 bg-stone-50 rounded-lg border border-stone-200 flex justify-between items-center">
+                <div>
+                  <span class="font-bold font-mono text-stone-900">${t.serial}</span>
+                  <span class="text-[10px] text-stone-500 block">${t.depot}</span>
+                </div>
+                <button onclick="closeSearchModal(); switchTab('tab-trees'); viewTreeCertificate('${t.serial}')" class="text-[11px] bg-forest-800 text-white px-2 py-1 rounded">View</button>
+              </div>
+            `;
+          });
+          html += `</div>`;
+        }
+
+        if (matchedLogs.length > 0) {
+          html += `<div class="space-y-1 pt-2"><span class="font-bold text-amber-800 text-[11px]">🪵 Logs:</span>`;
+          matchedLogs.forEach(l => {
+            html += `
+              <div class="p-2 bg-stone-50 rounded-lg border border-stone-200 flex justify-between items-center">
+                <div>
+                  <span class="font-bold font-mono text-stone-900">${l.serial}</span>
+                  <span class="text-[10px] text-stone-500 block">${l.weight} kg • ${l.classification}</span>
+                </div>
+                <button onclick="closeSearchModal(); switchTab('tab-logs')" class="text-[11px] bg-amber-800 text-white px-2 py-1 rounded">View</button>
+              </div>
+            `;
+          });
+          html += `</div>`;
+        }
+
+        if (matchedConsignments.length > 0) {
+          html += `<div class="space-y-1 pt-2"><span class="font-bold text-sky-800 text-[11px]">🚚 Consignments:</span>`;
+          matchedConsignments.forEach(c => {
+            html += `
+              <div class="p-2 bg-stone-50 rounded-lg border border-stone-200 flex justify-between items-center">
+                <div>
+                  <span class="font-bold font-mono text-stone-900">${c.trackingId}</span>
+                  <span class="text-[10px] text-stone-500 block">${c.carrier}</span>
+                </div>
+                <button onclick="closeSearchModal(); switchTab('tab-transit'); loadSampleTracking('${c.trackingId}')" class="text-[11px] bg-sky-800 text-white px-2 py-1 rounded">Track</button>
+              </div>
+            `;
+          });
+          html += `</div>`;
+        }
+
+        if (matchedProducts.length > 0) {
+          html += `<div class="space-y-1 pt-2"><span class="font-bold text-sandalwood-900 text-[11px]">🛍️ Finished Products:</span>`;
+          matchedProducts.forEach(p => {
+            html += `
+              <div class="p-2 bg-stone-50 rounded-lg border border-stone-200 flex justify-between items-center">
+                <div>
+                  <span class="font-bold font-mono text-stone-900">${p.batchId}</span>
+                  <span class="text-[10px] text-stone-500 block">${p.name}</span>
+                </div>
+                <button onclick="closeSearchModal(); inspectProductInScanner('${p.batchId}')" class="text-[11px] bg-sandalwood-900 text-white px-2 py-1 rounded">Inspect</button>
+              </div>
+            `;
+          });
+          html += `</div>`;
+        }
+
+        container.innerHTML = html;
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeSearchModal() {
+      const modal = document.getElementById('searchModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    // ===============================================================
+    // CERTIFICATE & DEFENSE MODALS
+    // ===============================================================
+    function openCertificateModal(certData) {
+      const modal = document.getElementById('certificateModal');
+      const body = document.getElementById('certificateModalBody');
+      if (!modal || !body) return;
+
+      const detailsHtml = certData.details.map(d => `
+        <div class="flex justify-between py-1.5 border-b border-stone-100 text-[11px]">
+          <span class="text-stone-500 font-medium">${d.label}:</span>
+          <span class="font-mono font-bold text-stone-900 text-right">${d.value}</span>
+        </div>
+      `).join('');
+
+      body.innerHTML = `
+        <div class="text-center space-y-1 pb-2 border-b border-stone-200">
+          <div class="w-12 h-12 bg-amber-100 text-amber-900 rounded-full mx-auto flex items-center justify-center text-xl font-black">
+            <i class="fa-solid fa-tree"></i>
+          </div>
+          <h3 class="text-sm font-black text-stone-900 tracking-tight">${certData.title}</h3>
+          <p class="text-[11px] text-amber-800 font-medium">${certData.subtitle}</p>
+        </div>
+
+        <div class="p-3 bg-stone-50 border border-stone-200 rounded-xl space-y-1">
+          <div class="flex justify-between text-[11px]">
+            <span class="text-stone-500">Official Serial Identifier:</span>
+            <span class="font-mono font-black text-stone-900">${certData.serial}</span>
+          </div>
+          <div class="pt-1">
+            <span class="text-[10px] text-stone-400 block font-mono">Immutable Cryptographic Block Hash (SHA-256):</span>
+            <span class="text-[10px] font-mono text-emerald-800 break-all font-bold block">${certData.hash}</span>
+          </div>
+        </div>
+
+        <div class="space-y-0.5">
+          ${detailsHtml}
+        </div>
+
+        <div class="bg-amber-50/60 p-3 rounded-xl border border-amber-200 flex items-center justify-between text-[10px] text-amber-900">
+          <span>Karnataka Soaps &amp; Detergents Ltd &bull; KSHDC</span>
+          <span class="font-mono font-bold">DIGITALLY SEALED</span>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeCertificateModal() {
+      const modal = document.getElementById('certificateModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function openDefenseModal() {
+      const modal = document.getElementById('defenseGuideModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeDefenseModal() {
+      const modal = document.getElementById('defenseGuideModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    // Populate Dynamic Select Elements Across Tabs
+    function populateDropdowns() {
+      const state = getAppState();
+
+      // Tab 2: Parent Tree select
+      const logParentTreeSelect = document.getElementById('logParentTree');
+      if (logParentTreeSelect) {
+        logParentTreeSelect.innerHTML = state.trees.map(t => `
+          <option value="${t.serial}">${t.serial} - ${t.depot.split(',')[0]} (${t.girth}cm)</option>
+        `).join('');
+        onParentTreeSelected();
+      }
+
+      // Tab 3: Checkpoint select
+      const checkpointConsignmentSelect = document.getElementById('checkpointConsignmentSelect');
+      if (checkpointConsignmentSelect) {
+        checkpointConsignmentSelect.innerHTML = state.consignments.map(c => `
+          <option value="${c.trackingId}">${c.trackingId} (Log: ${c.logSerial})</option>
+        `).join('');
+      }
+
+      // Tab 4: GC-MS Log Select
+      const gcmsLogSelect = document.getElementById('gcmsLogSelect');
+      if (gcmsLogSelect) {
+        gcmsLogSelect.innerHTML = state.logs.map(l => `
+          <option value="${l.serial}">${l.serial} (${l.weight} kg - ${l.classification.split('(')[0]})</option>
+        `).join('');
+      }
+    }
+
+    // Master Render Method
+    function renderAllViews() {
+      updateHeaderMetrics();
+      populateDropdowns();
+      renderTreesView();
+      renderLogsView();
+      renderConsignmentView();
+      renderGcmsTableView();
+      updateSantalolCalculation();
+      calculateMassBalance();
+    }
+
+    // ===============================================================
+    // INITIALIZATION ON DOM CONTENT LOADED
+    // ===============================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      startLiveClock();
+      generateRandomTreeSerial();
+      
+      // Auto set today date
+      const dateEl = document.getElementById('treePlantDate');
+      if (dateEl) dateEl.value = new Date().toISOString().substring(0, 10);
+
+      renderAllViews();
+      console.log('SanthalNija Platform Initialized Successfully.');
+    });
+  </script>
+</body>
+</html>
